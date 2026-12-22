@@ -235,7 +235,7 @@ for (const [id, d] of Object.entries(diagrams)) {
   }
 }
 
-// Notes: every section has bilingual notes with headings, an example, a trap and self-check questions.
+// Notes: every section has bilingual notes with headings, an example, a trap, a diagram and self-check questions.
 let noteWords = 0;
 for (const d of [1, 2, 3, 4, 5]) {
   const notes = JSON.parse(readFileSync(join(DATA, 'notes', `d${d}.json`), 'utf8'));
@@ -250,7 +250,7 @@ for (const d of [1, 2, 3, 4, 5]) {
       diagramsUsed.add(b.id);
     }
     if (!texts.length || !texts.every(pair)) fail('text must be [English, Roman]');
-    for (const [k, min] of [['h', 2], ['e', 1], ['t', 1], ['w', 1], ['q', 3]]) {
+    for (const [k, min] of [['h', 2], ['e', 1], ['t', 1], ['w', 1], ['i', 1], ['q', 3]]) {
       if (blocks.filter((b) => b.k === k).length < min) fail(`needs at least ${min} of "${k}"`);
     }
     noteWords += texts.reduce((n, x) => n + x[0].split(/\s+/).length, 0);
@@ -258,6 +258,24 @@ for (const d of [1, 2, 3, 4, 5]) {
 }
 
 for (const id of Object.keys(diagrams)) if (!diagramsUsed.has(id)) errors.push(`diagram ${id}: not used in the notes`);
+
+// Quick cards: short, in both languages, and with ids that stay the same because progress is saved under them.
+const quickCards = JSON.parse(readFileSync(join(DATA, 'cards.json'), 'utf8'));
+if (Object.keys(quickCards).sort().join() !== sections.map((s) => s.id).sort().join()) errors.push('cards: every section needs a deck');
+const cardIds = new Set();
+const cardFronts = new Set();
+for (const [section, cards] of Object.entries(quickCards)) {
+  if (cards.length < 8) errors.push(`cards ${section}: needs at least 8 cards`);
+  for (const c of cards) {
+    const fail = (msg) => errors.push(`card ${c.id}: ${msg}`);
+    if (!new RegExp(`^C${section.replace('.', '\\.')}-\\d{2}$`).test(c.id)) fail(`id must be C${section}-NN`);
+    if (cardIds.has(c.id) || cardFronts.has(c.f?.[0])) fail('used twice');
+    cardIds.add(c.id);
+    cardFronts.add(c.f?.[0]);
+    if (!pair(c.f) || !pair(c.b)) fail('front and back must be [English, Roman]');
+    else if ([...c.f, ...c.b].some((t) => t.length > 110)) fail('longer than 110 characters');
+  }
+}
 
 // Reasons why options are wrong (Study): only on wrong options, short, in both languages.
 const MAX_REASON = 130;
@@ -317,6 +335,7 @@ console.log('Roman Urdu translated:', romanDone, `cases ${Object.keys(romanCases
 console.log('Study sections (excluding case studies):', sectionSizes);
 console.log(`Cheat sheet: ${cheat.reduce((n, g) => n + g.cards.length, 0)} cards, ${cheatFacts} entries`);
 console.log(`Labs: ${labs.length}, practising ${labSkills.size} of ${allSkills.size} official skills`);
+console.log(`Quick cards: ${cardIds.size}, diagrams: ${Object.keys(diagrams).length}`);
 console.log(`Notes: ${sections.length} sections, ${noteWords} words in English`);
 console.log(`Why wrong: ${whyReasons} reasons on ${whyQuestions} questions`);
 console.log('Correct option noticeably longest:', standout);

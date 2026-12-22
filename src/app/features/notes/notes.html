@@ -154,6 +154,7 @@
             <a class="btn" routerLink="/practice" [queryParams]="{ domain: section().domain, section: section().id }">{{
               tn.practice
             }}</a>
+            <a class="btn" routerLink="/cards" [queryParams]="{ s: section().id }">🃏 {{ tn.quickCards }}</a>
             @for (l of labs(); track l.id) {
               <a class="btn" routerLink="/labs" [queryParams]="{ lab: l.id }">{{ l.id }} {{ l.title }}</a>
             }

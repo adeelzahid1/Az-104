@@ -11,7 +11,7 @@ export const EN = {
   skip: 'Skip to content',
   footer:
     'Original practice questions written from Microsoft Learn documentation. Not affiliated with Microsoft. Your progress is saved only in this browser.',
-  nav: { dashboard: 'Dashboard', plan: 'Plan', notes: 'Notes', study: 'Study', labs: 'Labs', cheat: 'Cheat sheet', practice: 'Practice', mock: 'Mock exam', weak: 'Weak areas' },
+  nav: { dashboard: 'Dashboard', plan: 'Plan', notes: 'Notes', cards: 'Cards', study: 'Study', labs: 'Labs', cheat: 'Cheat sheet', practice: 'Practice', mock: 'Mock exam', weak: 'Weak areas' },
   domains: {
     1: 'Manage Azure identities and governance',
     2: 'Implement and manage storage',
@@ -364,7 +364,27 @@ export const EN = {
     study: 'Questions of this section →',
     practice: 'Practise this section',
     cards: 'Tables and commands to remember',
+    quickCards: 'Quick cards of this section',
     loading: 'Loading notes…',
+  },
+
+  cards: {
+    title: 'Quick cards',
+    lead: (n: number) => `${n} short cards with one fact each. Say the answer, turn the card, and rate yourself. A card you know comes back later, a card you don't know comes back soon.`,
+    due: 'Due now',
+    dueStat: 'Quick cards due',
+    open: 'Open the cards →',
+    mixed: 'All cards, mixed',
+    known: (k: number, n: number) => `${k} of ${n} known`,
+    decks: 'All decks',
+    nextDeck: 'Next deck',
+    tap: 'Tap the card to turn it',
+    turn: 'Turn the card',
+    notes: 'Notes of this section',
+    doneHint: 'The cards you rated come back under "Due now".',
+    nothingDue: 'Nothing is due now.',
+    nothingDueHint: 'Choose a deck and rate its cards. They come back here when it is time.',
+    loading: 'Loading cards…',
   },
 
   cheat: {
@@ -443,7 +463,7 @@ export const ROMAN: UiText = {
   skip: 'Content par jayen',
   footer:
     'Yeh original practice sawal Microsoft Learn documentation se likhe gaye hain. Microsoft se koi taluq nahi. Aap ki progress sirf isi browser mein save hoti hai.',
-  nav: { dashboard: 'Dashboard', plan: 'Plan', notes: 'Notes', study: 'Study', labs: 'Labs', cheat: 'Cheat sheet', practice: 'Practice', mock: 'Mock exam', weak: 'Kamzor areas' },
+  nav: { dashboard: 'Dashboard', plan: 'Plan', notes: 'Notes', cards: 'Cards', study: 'Study', labs: 'Labs', cheat: 'Cheat sheet', practice: 'Practice', mock: 'Mock exam', weak: 'Kamzor areas' },
   domains: {
     1: 'Azure identities aur governance manage karna',
     2: 'Storage implement aur manage karna',
@@ -798,7 +818,27 @@ export const ROMAN: UiText = {
     study: 'Is section ke sawal →',
     practice: 'Is section ki practice',
     cards: 'Yaad rakhne wali tables aur commands',
+    quickCards: 'Is section ke quick cards',
     loading: 'Notes load ho rahe hain…',
+  },
+
+  cards: {
+    title: 'Quick cards',
+    lead: (n: number) => `${n} chote cards, har ek mein ek baat. Jawab bolein, card palatein, aur khud ko rating dein. Jo card aata hai woh der se wapas aata hai, jo nahi aata woh jaldi.`,
+    due: 'Abhi due',
+    dueStat: 'Quick cards due',
+    open: 'Cards kholein →',
+    mixed: 'Tamam cards, mila kar',
+    known: (k: number, n: number) => `${n} mein se ${k} yaad`,
+    decks: 'Tamam decks',
+    nextDeck: 'Agla deck',
+    tap: 'Card palatne ke liye us par tap karein',
+    turn: 'Card palatein',
+    notes: 'Is section ke notes',
+    doneHint: 'Jin cards ko rating di woh "Abhi due" mein wapas aayenge.',
+    nothingDue: 'Abhi koi card due nahi.',
+    nothingDueHint: 'Koi deck chunein aur cards ko rating dein. Waqt aane par woh yahan aa jayenge.',
+    loading: 'Cards load ho rahe hain…',
   },
 
   cheat: {

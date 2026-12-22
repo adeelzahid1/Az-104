@@ -19,6 +19,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/notes/notes').then((m) => m.Notes),
   },
   {
+    path: 'cards',
+    title: 'Quick cards · AZ-104 Prep',
+    loadComponent: () => import('./features/cards/cards').then((m) => m.Cards),
+  },
+  {
     path: 'plan',
     title: 'Plan · AZ-104 Prep',
     loadComponent: () => import('./features/plan/plan').then((m) => m.Plan),

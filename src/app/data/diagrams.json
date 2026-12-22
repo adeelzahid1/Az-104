@@ -204,5 +204,1176 @@
       { "x": 320, "y": 62, "t": ["Site Recovery\nall the time", "Site Recovery\nhar waqt"], "c": "a" },
       { "x": 517, "y": 160, "t": ["controls", "control"], "c": "warn", "start": true, "plain": true }
     ]
+  },
+  "tenant": {
+    "w": 640,
+    "h": 262,
+    "boxes": [
+      { "x": 20, "y": 8, "w": 600, "h": 112, "t": ["Entra tenant: contoso.com\nknows who people are", "Entra tenant: contoso.com\nlogon ko pehchanta hai"], "c": "a", "top": true },
+      { "x": 40, "y": 62, "w": 130, "h": 42, "t": "Users" },
+      { "x": 183, "y": 62, "w": 130, "h": 42, "t": "Groups" },
+      { "x": 327, "y": 62, "w": 130, "h": 42, "t": "Devices" },
+      { "x": 470, "y": 62, "w": 130, "h": 42, "t": "Apps" },
+      { "x": 20, "y": 196, "w": 180, "h": 58, "t": "Subscription 1\nVMs, storage…" },
+      { "x": 230, "y": 196, "w": 180, "h": 58, "t": "Subscription 2\nVMs, storage…" },
+      { "x": 440, "y": 196, "w": 180, "h": 58, "t": "Subscription 3\nVMs, storage…" }
+    ],
+    "lines": [
+      { "p": [110, 196, 110, 120] },
+      { "p": [320, 196, 320, 120] },
+      { "p": [530, 196, 530, 120] }
+    ],
+    "labels": [
+      { "x": 330, "y": 162, "t": ["trusts", "bharosa"], "start": true, "plain": true }
+    ]
+  },
+  "devices": {
+    "w": 640,
+    "h": 214,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 196, "h": 76, "t": ["Entra registered\npersonal phone or laptop\n(BYOD)", "Entra registered\nzaati phone ya laptop\n(BYOD)"] },
+      { "x": 222, "y": 8, "w": 196, "h": 76, "t": ["Entra joined\ncompany device\nonly in the cloud", "Entra joined\ncompany ka device\nsirf cloud mein"] },
+      { "x": 436, "y": 8, "w": 196, "h": 76, "t": ["Hybrid joined\ncompany device\nin the domain and the cloud", "Hybrid joined\ncompany ka device\ndomain aur cloud dono"], "c": "a" },
+      { "x": 8, "y": 150, "w": 480, "h": 56, "t": ["Microsoft Entra ID\nthe directory in the cloud", "Microsoft Entra ID\ncloud ki directory"], "c": "a" },
+      { "x": 504, "y": 150, "w": 128, "h": 56, "t": "AD domain\non-premises" }
+    ],
+    "lines": [
+      { "p": [106, 84, 106, 150] },
+      { "p": [320, 84, 320, 150] },
+      { "p": [462, 84, 462, 150], "c": "a" },
+      { "p": [568, 84, 568, 150], "c": "a" }
+    ]
+  },
+  "licenses": {
+    "w": 640,
+    "h": 262,
+    "boxes": [
+      { "x": 8, "y": 178, "w": 190, "h": 76, "t": ["Free\nusers and groups", "Free\nusers aur groups"] },
+      { "x": 225, "y": 94, "w": 190, "h": 160, "t": "P1\ndynamic groups\nConditional Access\ngroup-based licensing\npassword writeback", "c": "a", "top": true },
+      { "x": 442, "y": 8, "w": 190, "h": 246, "t": ["P2\neverything in P1, plus:\nPIM (just-in-time roles)\nIdentity Protection (risk)\naccess reviews", "P2\nP1 ka sab kuch, aur:\nPIM (just-in-time roles)\nIdentity Protection (risk)\naccess reviews"], "c": "ok", "top": true }
+    ],
+    "lines": [
+      { "p": [198, 216, 225, 216] },
+      { "p": [415, 174, 442, 174] }
+    ]
+  },
+  "writeback": {
+    "w": 640,
+    "h": 244,
+    "boxes": [
+      { "x": 8, "y": 44, "w": 170, "h": 56, "t": ["User\nresets at aka.ms/sspr", "User\naka.ms/sspr par reset"] },
+      { "x": 235, "y": 44, "w": 150, "h": 56, "t": ["Entra ID\nnew password", "Entra ID\nnaya password"], "c": "a" },
+      { "x": 462, "y": 44, "w": 170, "h": 56, "t": ["On-premises AD\nnew password too", "On-premises AD\nyahan bhi naya"], "c": "ok" },
+      { "x": 120, "y": 140, "w": 512, "h": 96, "t": ["Both switches must be on (needs P1)", "Dono switches on hon (P1 chahiye)"], "top": true },
+      { "x": 136, "y": 172, "w": 232, "h": 52, "t": "1. Entra Connect\nPassword writeback" },
+      { "x": 384, "y": 172, "w": 232, "h": 52, "t": "2. Password reset\nOn-premises integration" }
+    ],
+    "lines": [
+      { "p": [178, 72, 235, 72] },
+      { "p": [385, 72, 462, 72], "c": "ok" },
+      { "p": [424, 140, 424, 78], "dash": true }
+    ],
+    "labels": [
+      { "x": 424, "y": 30, "t": "Writeback", "c": "ok" }
+    ]
+  },
+  "planes": {
+    "w": 640,
+    "h": 250,
+    "boxes": [
+      { "x": 250, "y": 8, "w": 382, "h": 234, "t": "Storage account", "top": true },
+      { "x": 270, "y": 44, "w": 342, "h": 76, "t": ["Control plane: the resource itself\nsettings, keys, delete the account", "Control plane: resource khud\nsettings, keys, account delete"], "c": "a" },
+      { "x": 270, "y": 148, "w": 342, "h": 76, "t": ["Data plane: what is inside\nread, write and delete blobs", "Data plane: jo andar hai\nblobs parhna, likhna, delete"], "c": "ok" },
+      { "x": 8, "y": 54, "w": 170, "h": 56, "t": "Owner, Contributor", "c": "a" },
+      { "x": 8, "y": 158, "w": 170, "h": 56, "t": "Storage Blob Data\nReader, Contributor", "c": "ok" }
+    ],
+    "lines": [
+      { "p": [178, 76, 270, 76], "c": "a" },
+      { "p": [178, 196, 270, 196], "c": "ok" },
+      { "p": [178, 98, 222, 98, 222, 170, 270, 170], "c": "bad", "dash": true }
+    ],
+    "labels": [
+      { "x": 236, "y": 138, "t": "✗", "c": "bad" }
+    ]
+  },
+  "managed-identity": {
+    "w": 640,
+    "h": 202,
+    "boxes": [
+      { "x": 220, "y": 8, "w": 200, "h": 56, "t": ["Entra ID\nAzure handles the secret", "Entra ID\nsecret Azure sambhalta hai"] },
+      { "x": 8, "y": 130, "w": 190, "h": 64, "t": ["VM + managed identity\nno password in the code", "VM + managed identity\ncode mein password nahi"], "c": "a" },
+      { "x": 462, "y": 130, "w": 170, "h": 64, "t": ["Key Vault\nidentity has a role here", "Key Vault\nidentity ka role yahan"], "c": "ok" }
+    ],
+    "lines": [
+      { "p": [103, 130, 103, 36, 220, 36], "c": "a", "both": true },
+      { "p": [198, 162, 462, 162], "c": "ok" }
+    ],
+    "labels": [
+      { "x": 113, "y": 92, "t": ["1. gets a token", "1. token leta hai"], "c": "a", "start": true, "plain": true },
+      { "x": 330, "y": 152, "t": ["2. shows it, gets the secret", "2. dikhata hai, secret milta hai"], "c": "ok", "plain": true }
+    ]
+  },
+  "policy-parts": {
+    "w": 640,
+    "h": 216,
+    "boxes": [
+      { "x": 8, "y": 16, "w": 160, "h": 50, "t": ["Definition 1\nonly West Europe", "Definition 1\nsirf West Europe"] },
+      { "x": 8, "y": 84, "w": 160, "h": 50, "t": ["Definition 2\na tag is required", "Definition 2\ntag lazmi"] },
+      { "x": 8, "y": 152, "w": 160, "h": 50, "t": ["Definition 3\ndiagnostics must be on", "Definition 3\ndiagnostics on hon"] },
+      { "x": 216, "y": 74, "w": 140, "h": 70, "t": ["Initiative\nall three together", "Initiative\nteenon ek sath"], "c": "a" },
+      { "x": 448, "y": 8, "w": 184, "h": 200, "t": "Subscription", "top": true },
+      { "x": 462, "y": 44, "w": 156, "h": 60, "t": ["RG-Web\n✓ checked", "RG-Web\n✓ check hota hai"], "c": "ok" },
+      { "x": 462, "y": 126, "w": 156, "h": 66, "t": ["RG-Lab\nexclusion:\nnot checked", "RG-Lab\nexclusion:\ncheck nahi hota"], "c": "warn" }
+    ],
+    "lines": [
+      { "p": [168, 41, 192, 41, 192, 92, 216, 92] },
+      { "p": [168, 109, 216, 109] },
+      { "p": [168, 177, 192, 177, 192, 126, 216, 126] },
+      { "p": [356, 109, 448, 109], "c": "a" }
+    ],
+    "labels": [
+      { "x": 402, "y": 98, "t": "Assignment", "c": "a" }
+    ]
+  },
+  "policy-order": {
+    "w": 640,
+    "h": 250,
+    "boxes": [
+      { "x": 8, "y": 20, "w": 108, "h": 64, "t": ["Request\ncreate, update", "Request\ncreate, update"] },
+      { "x": 137, "y": 20, "w": 108, "h": 64, "t": ["1. Modify\nadds the tag", "1. Modify\ntag jodta hai"], "c": "a" },
+      { "x": 266, "y": 20, "w": 108, "h": 64, "t": ["2. Deny\nchecks the rule", "2. Deny\nrule check"], "c": "warn" },
+      { "x": 395, "y": 20, "w": 108, "h": 64, "t": ["3. Audit\nonly reports", "3. Audit\nsirf report"], "c": "a" },
+      { "x": 524, "y": 20, "w": 108, "h": 64, "t": ["Resource\ncreated", "Resource\nban gaya"], "c": "ok" },
+      { "x": 235, "y": 160, "w": 170, "h": 60, "t": ["✗ Refused\nnothing is created", "✗ Refuse\nkuch nahi banta"], "c": "bad" },
+      { "x": 440, "y": 146, "w": 192, "h": 96, "t": ["4. Afterwards\nAuditIfNotExists reports,\nDeployIfNotExists\nadds what is missing", "4. Baad mein\nAuditIfNotExists report karta,\nDeployIfNotExists\nkami poori karta"], "c": "a" }
+    ],
+    "lines": [
+      { "p": [116, 52, 137, 52] },
+      { "p": [245, 52, 266, 52] },
+      { "p": [374, 52, 395, 52], "c": "ok" },
+      { "p": [503, 52, 524, 52], "c": "ok" },
+      { "p": [320, 84, 320, 160], "c": "bad" },
+      { "p": [578, 84, 578, 146], "c": "ok" }
+    ],
+    "labels": [
+      { "x": 269, "y": 126, "t": ["rule broken", "rule toota"], "c": "bad", "plain": true }
+    ]
+  },
+  "move": {
+    "w": 640,
+    "h": 200,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 250, "h": 104, "t": "RG-A", "top": true },
+      { "x": 382, "y": 8, "w": 250, "h": 104, "t": "RG-B", "top": true },
+      { "x": 28, "y": 42, "w": 210, "h": 52, "t": "VM + disks + NIC\nWest Europe" },
+      { "x": 402, "y": 42, "w": 210, "h": 52, "t": "VM + disks + NIC\nWest Europe", "c": "ok" },
+      { "x": 8, "y": 140, "w": 304, "h": 52, "t": ["✓ Stays\nregion, data, the VM keeps running", "✓ Wahi rehta hai\nregion, data, VM chalti rehti hai"], "c": "ok" },
+      { "x": 328, "y": 140, "w": 304, "h": 52, "t": ["✗ Changes\nresource ID: update scripts and alerts", "✗ Badalta hai\nresource ID: scripts aur alerts update"], "c": "warn" }
+    ],
+    "lines": [
+      { "p": [238, 68, 402, 68], "c": "a" }
+    ],
+    "labels": [
+      { "x": 320, "y": 56, "t": "Move", "c": "a" }
+    ]
+  },
+  "locks-tags": {
+    "w": 640,
+    "h": 226,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 304, "h": 210, "t": ["Lock: goes down", "Lock: neeche jata hai"], "top": true },
+      { "x": 328, "y": 8, "w": 304, "h": 210, "t": ["Tag: stays where it is", "Tag: wahin rehta hai"], "top": true },
+      { "x": 80, "y": 40, "w": 160, "h": 52, "t": "RG1\nlock: CanNotDelete", "c": "a" },
+      { "x": 24, "y": 150, "w": 128, "h": 52, "t": ["VM\n✓ locked", "VM\n✓ lock hai"], "c": "ok" },
+      { "x": 168, "y": 150, "w": 128, "h": 52, "t": ["Disk\n✓ locked", "Disk\n✓ lock hai"], "c": "ok" },
+      { "x": 400, "y": 40, "w": 160, "h": 52, "t": "RG1\ntag: costcenter=100", "c": "a" },
+      { "x": 344, "y": 150, "w": 128, "h": 52, "t": ["VM\n✗ no tag", "VM\n✗ tag nahi"] },
+      { "x": 488, "y": 150, "w": 128, "h": 52, "t": ["Disk\n✗ no tag", "Disk\n✗ tag nahi"] }
+    ],
+    "lines": [
+      { "p": [130, 92, 130, 121, 88, 121, 88, 150], "c": "ok" },
+      { "p": [190, 92, 190, 121, 232, 121, 232, 150], "c": "ok" },
+      { "p": [450, 92, 450, 121, 408, 121, 408, 150], "c": "bad", "dash": true },
+      { "p": [510, 92, 510, 121, 552, 121, 552, 150], "c": "bad", "dash": true }
+    ]
+  },
+  "mg-tree": {
+    "w": 640,
+    "h": 258,
+    "boxes": [
+      { "x": 230, "y": 8, "w": 180, "h": 44, "t": "Tenant root group" },
+      { "x": 60, "y": 92, "w": 220, "h": 54, "t": ["MG: Production\npolicy: only West Europe", "MG: Production\npolicy: sirf West Europe"], "c": "a" },
+      { "x": 400, "y": 92, "w": 180, "h": 54, "t": "MG: Test" },
+      { "x": 8, "y": 196, "w": 150, "h": 54, "t": ["Subscription: Shop\n✓ policy applies", "Subscription: Shop\n✓ policy lagti hai"], "c": "ok" },
+      { "x": 182, "y": 196, "w": 150, "h": 54, "t": ["Subscription: HR\n✓ policy applies", "Subscription: HR\n✓ policy lagti hai"], "c": "ok" },
+      { "x": 415, "y": 196, "w": 150, "h": 54, "t": ["Subscription: Lab\nno policy", "Subscription: Lab\npolicy nahi"] }
+    ],
+    "lines": [
+      { "p": [290, 52, 290, 72, 170, 72, 170, 92] },
+      { "p": [350, 52, 350, 72, 490, 72, 490, 92] },
+      { "p": [130, 146, 130, 171, 83, 171, 83, 196], "c": "ok" },
+      { "p": [210, 146, 210, 171, 257, 171, 257, 196], "c": "ok" },
+      { "p": [490, 146, 490, 196] }
+    ]
+  },
+  "budget": {
+    "w": 640,
+    "h": 240,
+    "boxes": [
+      { "x": 8, "y": 20, "w": 130, "h": 60, "t": ["Spending\npasses 100%", "Kharcha\n100% se upar"] },
+      { "x": 180, "y": 20, "w": 120, "h": 60, "t": ["Budget\nalert", "Budget\nalert"], "c": "a" },
+      { "x": 342, "y": 20, "w": 130, "h": 60, "t": "Action group", "c": "a" },
+      { "x": 506, "y": 8, "w": 126, "h": 52, "t": ["Email\nto people", "Email\nlogon ko"] },
+      { "x": 506, "y": 84, "w": 126, "h": 52, "t": ["Runbook\nstops the VMs", "Runbook\nVMs rokta hai"], "c": "ok" },
+      { "x": 8, "y": 172, "w": 464, "h": 58, "t": ["Budget alone\nonly a message: the VMs keep running and cost money", "Sirf budget\nsirf message: VMs chalti rehti hain, paisa lagta rehta hai"], "c": "bad" }
+    ],
+    "lines": [
+      { "p": [138, 50, 180, 50] },
+      { "p": [300, 50, 342, 50] },
+      { "p": [472, 34, 506, 34] },
+      { "p": [420, 80, 420, 110, 506, 110], "c": "ok" },
+      { "p": [240, 80, 240, 172], "c": "bad", "dash": true }
+    ]
+  },
+  "storage-account": {
+    "w": 640,
+    "h": 200,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 624, "h": 184, "t": ["Storage account: contoso1\nthe name is unique in the whole world", "Storage account: contoso1\nyeh naam poori duniya mein ek hi hai"], "top": true },
+      { "x": 24, "y": 62, "w": 139, "h": 60, "t": ["Blob\nfiles as objects", "Blob\nfiles, objects"], "c": "a" },
+      { "x": 175, "y": 62, "w": 139, "h": 60, "t": "File\nnetwork shares", "c": "a" },
+      { "x": 326, "y": 62, "w": 139, "h": 60, "t": "Queue\nmessages", "c": "a" },
+      { "x": 477, "y": 62, "w": 139, "h": 60, "t": ["Table\nsimple rows", "Table\nsaadi rows"], "c": "a" }
+    ],
+    "labels": [
+      { "x": 93.5, "y": 146, "t": "contoso1.blob\n.core.windows.net", "plain": true },
+      { "x": 244.5, "y": 146, "t": "contoso1.file\n.core.windows.net", "plain": true },
+      { "x": 395.5, "y": 146, "t": "contoso1.queue\n.core.windows.net", "plain": true },
+      { "x": 546.5, "y": 146, "t": "contoso1.table\n.core.windows.net", "plain": true }
+    ]
+  },
+  "geo-failover": {
+    "w": 640,
+    "h": 216,
+    "boxes": [
+      { "x": 110, "y": 8, "w": 200, "h": 64, "t": "West Europe: primary\n3 copies", "c": "ok" },
+      { "x": 420, "y": 8, "w": 212, "h": 64, "t": ["North Europe: secondary\n3 copies, minutes behind", "North Europe: secondary\n3 copies, kuch minute peeche"] },
+      { "x": 110, "y": 144, "w": 200, "h": 64, "t": ["West Europe\nis down", "West Europe\nband hai"], "c": "bad" },
+      { "x": 420, "y": 144, "w": 212, "h": 64, "t": ["North Europe: primary\nnow only LRS", "North Europe: primary\nab sirf LRS"], "c": "warn" }
+    ],
+    "lines": [
+      { "p": [310, 40, 420, 40], "c": "a" },
+      { "p": [526, 72, 526, 144], "c": "warn" }
+    ],
+    "labels": [
+      { "x": 8, "y": 36, "t": ["Before\nGRS", "Pehle\nGRS"], "start": true },
+      { "x": 8, "y": 162, "t": ["After an\nunplanned\nfailover", "Unplanned\nfailover\nke baad"], "start": true },
+      { "x": 365, "y": 30, "t": "async", "c": "a", "plain": true }
+    ]
+  },
+  "storage-auth": {
+    "w": 640,
+    "h": 226,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 250, "h": 62, "t": ["Account key\nopens everything", "Account key\nsab kuch kholti hai"], "c": "bad" },
+      { "x": 8, "y": 82, "w": 250, "h": 62, "t": ["SAS\nonly what, how and until when", "SAS\nsirf kya, kaise aur kab tak"], "c": "warn" },
+      { "x": 8, "y": 156, "w": 250, "h": 62, "t": ["Entra ID + data role\nno secret that can leak", "Entra ID + data role\nleak hone wala secret nahi"], "c": "ok" },
+      { "x": 440, "y": 60, "w": 192, "h": 106, "t": "Storage account\nblobs, files, queues, tables" }
+    ],
+    "lines": [
+      { "p": [258, 39, 350, 39, 350, 90, 440, 90], "c": "bad" },
+      { "p": [258, 113, 440, 113], "c": "warn" },
+      { "p": [258, 187, 350, 187, 350, 136, 440, 136], "c": "ok" }
+    ],
+    "labels": [
+      { "x": 268, "y": 30, "t": ["most risk", "sab se zyada khatra"], "c": "bad", "start": true, "plain": true },
+      { "x": 268, "y": 206, "t": ["recommended", "behtareen"], "c": "ok", "start": true, "plain": true }
+    ]
+  },
+  "sas-policy": {
+    "w": 640,
+    "h": 236,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 304, "h": 220, "t": "Ad-hoc SAS", "top": true },
+      { "x": 328, "y": 8, "w": 304, "h": 220, "t": ["Service SAS with a policy", "Policy wali service SAS"], "top": true },
+      { "x": 90, "y": 40, "w": 140, "h": 48, "t": "Account key", "c": "a" },
+      { "x": 24, "y": 124, "w": 128, "h": 44, "t": "SAS 1" },
+      { "x": 168, "y": 124, "w": 128, "h": 44, "t": "SAS 2" },
+      { "x": 385, "y": 40, "w": 190, "h": 48, "t": ["Stored access policy\non the container", "Stored access policy\ncontainer par"], "c": "a" },
+      { "x": 344, "y": 124, "w": 128, "h": 44, "t": "SAS 3" },
+      { "x": 488, "y": 124, "w": 128, "h": 44, "t": "SAS 4" }
+    ],
+    "lines": [
+      { "p": [130, 88, 130, 106, 88, 106, 88, 124] },
+      { "p": [190, 88, 190, 106, 232, 106, 232, 124] },
+      { "p": [450, 88, 450, 106, 408, 106, 408, 124] },
+      { "p": [510, 88, 510, 106, 552, 106, 552, 124] }
+    ],
+    "labels": [
+      { "x": 160, "y": 194, "t": ["Stop SAS 1: make a new key\nSAS 2 stops too", "SAS 1 rokna: nayi key banayen\nSAS 2 bhi ruk jati hai"], "c": "bad" },
+      { "x": 480, "y": 194, "t": ["Change or delete the policy\nonly SAS 3 and 4 stop", "Policy badlein ya delete karein\nsirf SAS 3 aur 4 rukti hain"], "c": "ok" }
+    ]
+  },
+  "storage-firewall": {
+    "w": 640,
+    "h": 326,
+    "boxes": [
+      { "x": 8, "y": 56, "w": 160, "h": 52, "t": ["VM in the subnet\nservice endpoint", "Subnet ki VM\nservice endpoint"], "c": "ok" },
+      { "x": 8, "y": 122, "w": 160, "h": 52, "t": ["Office\nallowed public IP", "Office\nallow kiya public IP"], "c": "ok" },
+      { "x": 8, "y": 188, "w": 160, "h": 52, "t": ["Somebody else\nnot in the list", "Koi aur\nlist mein nahi"], "c": "bad" },
+      { "x": 8, "y": 262, "w": 160, "h": 52, "t": "Private endpoint\nprivate IP", "c": "ok" },
+      { "x": 226, "y": 8, "w": 124, "h": 236, "t": "1. Network\nfirewall rules", "c": "a", "top": true },
+      { "x": 402, "y": 8, "w": 124, "h": 310, "t": ["2. Identity\nrole, SAS or key", "2. Identity\nrole, SAS ya key"], "c": "a", "top": true },
+      { "x": 566, "y": 118, "w": 66, "h": 60, "t": "Data", "c": "ok" }
+    ],
+    "lines": [
+      { "p": [168, 82, 226, 82], "c": "ok" },
+      { "p": [350, 82, 402, 82], "c": "ok" },
+      { "p": [168, 148, 226, 148], "c": "ok" },
+      { "p": [350, 148, 402, 148], "c": "ok" },
+      { "p": [168, 214, 226, 214], "c": "bad" },
+      { "p": [168, 288, 402, 288], "c": "ok" },
+      { "p": [526, 148, 566, 148], "c": "ok" }
+    ],
+    "labels": [
+      { "x": 288, "y": 87, "t": "✓", "c": "ok" },
+      { "x": 288, "y": 153, "t": "✓", "c": "ok" },
+      { "x": 288, "y": 219, "t": "✗", "c": "bad" },
+      { "x": 285, "y": 276, "t": ["not checked by these rules", "in rules se nahi guzarta"], "plain": true }
+    ]
+  },
+  "tiers": {
+    "w": 640,
+    "h": 218,
+    "boxes": [
+      { "x": 8, "y": 54, "w": 146, "h": 104, "t": ["Hot\nno minimum\nread at once", "Hot\nminimum nahi\nforan parhein"], "c": "warn" },
+      { "x": 167, "y": 54, "w": 146, "h": 104, "t": ["Cool\nat least 30 days\nread at once", "Cool\nkam se kam 30 din\nforan parhein"], "c": "a" },
+      { "x": 326, "y": 54, "w": 146, "h": 104, "t": ["Cold\nat least 90 days\nread at once", "Cold\nkam se kam 90 din\nforan parhein"], "c": "a" },
+      { "x": 486, "y": 54, "w": 146, "h": 104, "t": ["Archive\nat least 180 days\noffline: rehydrate\nup to 15 hours", "Archive\nkam se kam 180 din\noffline: rehydrate\n15 ghante tak"] }
+    ],
+    "lines": [
+      { "p": [8, 38, 632, 38], "c": "ok" },
+      { "p": [8, 180, 632, 180], "c": "bad" }
+    ],
+    "labels": [
+      { "x": 8, "y": 24, "t": ["Keeping the data gets cheaper", "Data rakhna sasta hota jata hai"], "c": "ok", "start": true },
+      { "x": 8, "y": 204, "t": ["Reading the data gets dearer", "Data parhna mehnga hota jata hai"], "c": "bad", "start": true }
+    ]
+  },
+  "object-replication": {
+    "w": 640,
+    "h": 190,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 250, "h": 174, "t": "Source account", "top": true },
+      { "x": 382, "y": 8, "w": 250, "h": 174, "t": "Destination account", "top": true },
+      { "x": 28, "y": 44, "w": 210, "h": 50, "t": "Versioning: on", "c": "ok" },
+      { "x": 28, "y": 112, "w": 210, "h": 50, "t": "Change feed: on", "c": "a" },
+      { "x": 402, "y": 44, "w": 210, "h": 50, "t": "Versioning: on", "c": "ok" },
+      { "x": 402, "y": 112, "w": 210, "h": 50, "t": ["Container\nread-only for clients", "Container\nclients ke liye read-only"], "c": "warn" }
+    ],
+    "lines": [
+      { "p": [258, 103, 382, 103], "c": "a" }
+    ],
+    "labels": [
+      { "x": 320, "y": 74, "t": "async\nblock blobs", "c": "a" }
+    ]
+  },
+  "lifecycle": {
+    "w": 640,
+    "h": 78,
+    "boxes": [
+      { "x": 8, "y": 10, "w": 132, "h": 58, "t": ["Hot\nday 0", "Hot\ndin 0"], "c": "warn" },
+      { "x": 172, "y": 10, "w": 132, "h": 58, "t": ["Cool\nafter 14 days", "Cool\n14 din baad"], "c": "a" },
+      { "x": 336, "y": 10, "w": 132, "h": 58, "t": ["Cold\nafter 90 days", "Cold\n90 din baad"], "c": "a" },
+      { "x": 500, "y": 10, "w": 132, "h": 58, "t": ["Deleted\nafter 365 days", "Delete\n365 din baad"], "c": "bad" }
+    ],
+    "lines": [
+      { "p": [140, 39, 172, 39] },
+      { "p": [304, 39, 336, 39] },
+      { "p": [468, 39, 500, 39] }
+    ]
+  },
+  "share-locks": {
+    "w": 640,
+    "h": 170,
+    "boxes": [
+      { "x": 8, "y": 28, "w": 100, "h": 60, "t": ["User\nsigns in", "User\nsign-in"] },
+      { "x": 156, "y": 8, "w": 176, "h": 100, "t": ["1. Share level\nAzure role:\nSMB Share Contributor", "1. Share level\nAzure role:\nSMB Share Contributor"], "c": "a" },
+      { "x": 380, "y": 8, "w": 160, "h": 100, "t": ["2. File level\nNTFS permissions:\nonly read", "2. File level\nNTFS permissions:\nsirf read"], "c": "warn" },
+      { "x": 572, "y": 28, "w": 60, "h": 60, "t": "File", "c": "ok" }
+    ],
+    "lines": [
+      { "p": [108, 58, 156, 58] },
+      { "p": [332, 58, 380, 58] },
+      { "p": [540, 58, 572, 58] }
+    ],
+    "labels": [
+      { "x": 320, "y": 146, "t": ["Result: only read", "Nateeja: sirf read"], "c": "warn" }
+    ]
+  },
+  "file-sync": {
+    "w": 640,
+    "h": 236,
+    "boxes": [
+      { "x": 170, "y": 8, "w": 300, "h": 62, "t": ["Azure file share\nthe one cloud endpoint, all 5 TB", "Azure file share\nek hi cloud endpoint, poora 5 TB"], "c": "a" },
+      { "x": 8, "y": 152, "w": 190, "h": 76, "t": ["Server Lahore\nserver endpoint\nonly the hot files", "Server Lahore\nserver endpoint\nsirf hot files"], "c": "ok" },
+      { "x": 225, "y": 152, "w": 190, "h": 76, "t": ["Server Karachi\nserver endpoint\nonly the hot files", "Server Karachi\nserver endpoint\nsirf hot files"], "c": "ok" },
+      { "x": 442, "y": 152, "w": 190, "h": 76, "t": ["Server Multan\nserver endpoint\nonly the hot files", "Server Multan\nserver endpoint\nsirf hot files"], "c": "ok" }
+    ],
+    "lines": [
+      { "p": [103, 152, 103, 110, 220, 110, 220, 70], "both": true },
+      { "p": [320, 152, 320, 70], "both": true },
+      { "p": [537, 152, 537, 110, 420, 110, 420, 70], "both": true }
+    ],
+    "labels": [
+      { "x": 330, "y": 134, "t": "sync group", "start": true, "plain": true }
+    ]
+  },
+  "azcopy": {
+    "w": 640,
+    "h": 214,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 160, "h": 198, "t": ["Folder on your PC", "PC ka folder"], "top": true },
+      { "x": 24, "y": 40, "w": 128, "h": 44, "t": "a.txt" },
+      { "x": 24, "y": 94, "w": 128, "h": 44, "t": ["b.txt\nchanged", "b.txt\nbadli hui"], "c": "warn" },
+      { "x": 24, "y": 148, "w": 128, "h": 44, "t": "c.txt" },
+      { "x": 330, "y": 20, "w": 302, "h": 72, "t": ["azcopy copy\nuploads a, b and c every time", "azcopy copy\nhar dafa a, b aur c upload"], "c": "a" },
+      { "x": 330, "y": 122, "w": 302, "h": 72, "t": ["azcopy sync\nuploads only b", "azcopy sync\nsirf b upload"], "c": "ok" }
+    ],
+    "lines": [
+      { "p": [168, 56, 330, 56], "c": "a" },
+      { "p": [168, 158, 330, 158], "c": "ok" }
+    ],
+    "labels": [
+      { "x": 249, "y": 46, "t": "3 files", "c": "a", "plain": true },
+      { "x": 249, "y": 148, "t": "1 file", "c": "ok", "plain": true }
+    ]
+  },
+  "copy-tool": {
+    "w": 640,
+    "h": 212,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 300, "h": 56, "t": ["A few files, by hand\nclick, drag and drop", "Chand files, haath se\nclick, drag and drop"] },
+      { "x": 392, "y": 8, "w": 240, "h": 56, "t": "Storage Explorer", "c": "a" },
+      { "x": 8, "y": 78, "w": 300, "h": 56, "t": ["A lot, or again and again\nin a script, account to account", "Bohat, ya baar baar\nscript mein, account se account"] },
+      { "x": 392, "y": 78, "w": 240, "h": 56, "t": ["AzCopy\ncopy or sync", "AzCopy\ncopy ya sync"], "c": "a" },
+      { "x": 8, "y": 148, "w": 300, "h": 56, "t": ["A huge amount, a slow line\n60 TB at 100 Mbit/s: two months", "Bohat hi zyada, line slow\n60 TB, 100 Mbit/s: do mahine"] },
+      { "x": 392, "y": 148, "w": 240, "h": 56, "t": ["Data Box, Import/Export\ndisks by post", "Data Box, Import/Export\ndisks courier se"], "c": "warn" }
+    ],
+    "lines": [
+      { "p": [308, 36, 392, 36] },
+      { "p": [308, 106, 392, 106] },
+      { "p": [308, 176, 392, 176] }
+    ]
+  },
+  "bicep-arm": {
+    "w": 640,
+    "h": 214,
+    "boxes": [
+      { "x": 8, "y": 20, "w": 130, "h": 56, "t": ["Bicep\nshort to write", "Bicep\nmukhtasar"] },
+      { "x": 200, "y": 20, "w": 130, "h": 56, "t": "ARM template\nJSON" },
+      { "x": 8, "y": 150, "w": 322, "h": 56, "t": ["Portal, CLI, PowerShell\nclicks and commands", "Portal, CLI, PowerShell\nclicks aur commands"] },
+      { "x": 392, "y": 70, "w": 110, "h": 86, "t": ["ARM\nchecks and\nbuilds", "ARM\ncheck karke\nbanata hai"], "c": "a" },
+      { "x": 542, "y": 70, "w": 90, "h": 86, "t": "Azure\nVMs, VNets", "c": "ok" }
+    ],
+    "lines": [
+      { "p": [138, 48, 200, 48] },
+      { "p": [330, 48, 360, 48, 360, 96, 392, 96] },
+      { "p": [330, 178, 360, 178, 360, 130, 392, 130] },
+      { "p": [502, 113, 542, 113], "c": "ok" }
+    ],
+    "labels": [
+      { "x": 168, "y": 38, "t": "build", "plain": true }
+    ]
+  },
+  "arm-modes": {
+    "w": 640,
+    "h": 230,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 184, "h": 214, "t": ["In the template", "Template mein"], "top": true },
+      { "x": 24, "y": 40, "w": 152, "h": 44, "t": "VNet" },
+      { "x": 24, "y": 98, "w": 152, "h": 44, "t": "VM-New" },
+      { "x": 222, "y": 8, "w": 196, "h": 214, "t": ["Incremental (default)", "Incremental (default)"], "top": true },
+      { "x": 238, "y": 40, "w": 164, "h": 44, "t": "VNet", "c": "ok" },
+      { "x": 238, "y": 98, "w": 164, "h": 44, "t": ["VM-New\nadded", "VM-New\nban gayi"], "c": "ok" },
+      { "x": 238, "y": 156, "w": 164, "h": 50, "t": ["VM-Old\nstays", "VM-Old\nrehti hai"], "c": "ok" },
+      { "x": 436, "y": 8, "w": 196, "h": 214, "t": "Complete", "top": true },
+      { "x": 452, "y": 40, "w": 164, "h": 44, "t": "VNet", "c": "ok" },
+      { "x": 452, "y": 98, "w": 164, "h": 44, "t": ["VM-New\nadded", "VM-New\nban gayi"], "c": "ok" },
+      { "x": 452, "y": 156, "w": 164, "h": 50, "t": ["✗ VM-Old\ndeleted", "✗ VM-Old\ndelete ho gayi"], "c": "bad" }
+    ],
+    "labels": [
+      { "x": 100, "y": 178, "t": ["VM-Old was already\nin the group", "VM-Old pehle se\ngroup mein thi"], "plain": true }
+    ]
+  },
+  "vm-parts": {
+    "w": 640,
+    "h": 250,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 170, "h": 50, "t": ["OS disk\nstarts the machine", "OS disk\nmachine chalati hai"] },
+      { "x": 8, "y": 98, "w": 170, "h": 50, "t": ["Data disk\nyour data", "Data disk\naap ka data"] },
+      { "x": 8, "y": 188, "w": 170, "h": 54, "t": ["Temporary disk\nemptied at deallocate", "Temporary disk\ndeallocate par khaali"], "c": "warn" },
+      { "x": 255, "y": 88, "w": 130, "h": 70, "t": "VM\nsize, image", "c": "a" },
+      { "x": 462, "y": 8, "w": 170, "h": 50, "t": ["Public IP\nonly if needed", "Public IP\nsirf zaroorat par"] },
+      { "x": 462, "y": 98, "w": 170, "h": 50, "t": ["NIC\nprivate IP of the subnet", "NIC\nsubnet ka private IP"] },
+      { "x": 462, "y": 188, "w": 170, "h": 54, "t": ["NSG\nallows or blocks", "NSG\nallow ya block"] }
+    ],
+    "lines": [
+      { "p": [255, 106, 216, 106, 216, 33, 178, 33] },
+      { "p": [255, 123, 178, 123] },
+      { "p": [255, 140, 216, 140, 216, 215, 178, 215] },
+      { "p": [385, 123, 462, 123] },
+      { "p": [547, 58, 547, 98] },
+      { "p": [547, 188, 547, 148] }
+    ]
+  },
+  "vm-states": {
+    "w": 640,
+    "h": 164,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 190, "h": 92, "t": ["Running\ncompute is billed\ndisks are billed", "Running\ncompute ka bill\ndisks ka bill"], "c": "a" },
+      { "x": 225, "y": 8, "w": 190, "h": 92, "t": ["Stopped\nshut down in Windows\n✗ compute is still billed", "Stopped\nWindows se shut down\n✗ compute ka bill phir bhi"], "c": "bad" },
+      { "x": 442, "y": 8, "w": 190, "h": 92, "t": ["Deallocated\nStop in the portal\n✓ only disks are billed", "Deallocated\nportal mein Stop\n✓ sirf disks ka bill"], "c": "ok" }
+    ],
+    "lines": [
+      { "p": [198, 54, 225, 54], "c": "bad" },
+      { "p": [103, 100, 103, 132, 537, 132, 537, 100], "c": "ok" }
+    ],
+    "labels": [
+      { "x": 320, "y": 152, "t": "Stop (deallocate)", "c": "ok", "plain": true }
+    ]
+  },
+  "disk-encryption": {
+    "w": 640,
+    "h": 216,
+    "boxes": [
+      { "x": 258, "y": 8, "w": 180, "h": 36, "t": ["SSE (always on)", "SSE (hamesha on)"] },
+      { "x": 452, "y": 8, "w": 180, "h": 36, "t": "Encryption at host", "c": "a" },
+      { "x": 8, "y": 54, "w": 236, "h": 44, "t": ["OS and data disks", "OS aur data disks"] },
+      { "x": 258, "y": 54, "w": 180, "h": 44, "t": "✓", "c": "ok" },
+      { "x": 452, "y": 54, "w": 180, "h": 44, "t": "✓", "c": "ok" },
+      { "x": 8, "y": 108, "w": 236, "h": 44, "t": "Temporary disk" },
+      { "x": 258, "y": 108, "w": 180, "h": 44, "t": "✗", "c": "bad" },
+      { "x": 452, "y": 108, "w": 180, "h": 44, "t": "✓", "c": "ok" },
+      { "x": 8, "y": 162, "w": 236, "h": 44, "t": ["Disk cache on the host", "Host par disk cache"] },
+      { "x": 258, "y": 162, "w": 180, "h": 44, "t": "✗", "c": "bad" },
+      { "x": 452, "y": 162, "w": 180, "h": 44, "t": "✓", "c": "ok" }
+    ]
+  },
+  "up-out": {
+    "w": 640,
+    "h": 216,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 304, "h": 200, "t": "Vertical: scale up", "top": true },
+      { "x": 28, "y": 86, "w": 80, "h": 50, "t": "VM\n2 vCPU" },
+      { "x": 180, "y": 56, "w": 112, "h": 108, "t": "VM\n8 vCPU", "c": "a" },
+      { "x": 328, "y": 8, "w": 304, "h": 200, "t": "Horizontal: scale out", "top": true },
+      { "x": 348, "y": 86, "w": 80, "h": 50, "t": "VM\n2 vCPU" },
+      { "x": 510, "y": 42, "w": 100, "h": 40, "t": "VM", "c": "ok" },
+      { "x": 510, "y": 91, "w": 100, "h": 40, "t": "VM", "c": "ok" },
+      { "x": 510, "y": 140, "w": 100, "h": 40, "t": "VM", "c": "ok" }
+    ],
+    "lines": [
+      { "p": [108, 111, 180, 111], "c": "a" },
+      { "p": [428, 111, 510, 111], "c": "ok" }
+    ],
+    "labels": [
+      { "x": 160, "y": 194, "t": ["restart, and there is a ceiling", "restart hota hai, aur ek hadd hai"], "plain": true },
+      { "x": 480, "y": 198, "t": ["no interruption", "rukawat nahi"], "plain": true }
+    ]
+  },
+  "autoscale": {
+    "w": 640,
+    "h": 212,
+    "boxes": [
+      { "x": 8, "y": 36, "w": 187, "h": 56, "t": ["Scale in\nremove machines", "Scale in\nmachines kam"], "c": "a" },
+      { "x": 195, "y": 36, "w": 250, "h": 56, "t": ["Nothing happens\nthe gap", "Kuch nahi hota\nyeh faasla hai"] },
+      { "x": 445, "y": 36, "w": 187, "h": 56, "t": ["Scale out\nadd 2 machines", "Scale out\n2 machines aur"], "c": "warn" },
+      { "x": 74, "y": 130, "w": 42, "h": 36, "t": "1", "c": "ok" },
+      { "x": 124, "y": 130, "w": 42, "h": 36, "t": "2", "c": "ok" },
+      { "x": 174, "y": 130, "w": 42, "h": 36, "t": "3" },
+      { "x": 224, "y": 130, "w": 42, "h": 36, "t": "4" },
+      { "x": 274, "y": 130, "w": 42, "h": 36, "t": "5" },
+      { "x": 324, "y": 130, "w": 42, "h": 36, "t": "6" },
+      { "x": 374, "y": 130, "w": 42, "h": 36, "t": "7" },
+      { "x": 424, "y": 130, "w": 42, "h": 36, "t": "8" },
+      { "x": 474, "y": 130, "w": 42, "h": 36, "t": "9" },
+      { "x": 524, "y": 130, "w": 42, "h": 36, "t": "10", "c": "bad" }
+    ],
+    "labels": [
+      { "x": 8, "y": 24, "t": "CPU 0%", "start": true, "plain": true },
+      { "x": 195, "y": 24, "t": "30%", "plain": true },
+      { "x": 445, "y": 24, "t": "70%", "plain": true },
+      { "x": 616, "y": 24, "t": "100%", "plain": true },
+      { "x": 120, "y": 190, "t": "Minimum 2", "c": "ok" },
+      { "x": 545, "y": 190, "t": "Maximum 10", "c": "bad" }
+    ]
+  },
+  "container-flow": {
+    "w": 640,
+    "h": 206,
+    "boxes": [
+      { "x": 8, "y": 70, "w": 110, "h": 60, "t": "Code\n+ Dockerfile" },
+      { "x": 200, "y": 62, "w": 170, "h": 76, "t": "Registry (ACR)\nimage app:v1", "c": "a" },
+      { "x": 462, "y": 8, "w": 170, "h": 50, "t": "Container Instances", "c": "ok" },
+      { "x": 462, "y": 75, "w": 170, "h": 50, "t": "Container Apps", "c": "ok" },
+      { "x": 462, "y": 142, "w": 170, "h": 50, "t": "App Service", "c": "ok" }
+    ],
+    "lines": [
+      { "p": [118, 100, 200, 100] },
+      { "p": [370, 84, 416, 84, 416, 33, 462, 33], "c": "ok" },
+      { "p": [370, 100, 462, 100], "c": "ok" },
+      { "p": [370, 116, 416, 116, 416, 167, 462, 167], "c": "ok" }
+    ],
+    "labels": [
+      { "x": 159, "y": 74, "t": "az acr\nbuild", "plain": true },
+      { "x": 285, "y": 172, "t": ["pull with a managed\nidentity + AcrPull", "managed identity\n+ AcrPull se pull"], "plain": true }
+    ]
+  },
+  "containers": {
+    "w": 640,
+    "h": 262,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 300, "h": 54, "t": ["One container, quickly\nno scaling needed", "Ek container, jaldi\nscaling ki zaroorat nahi"] },
+      { "x": 392, "y": 8, "w": 240, "h": 54, "t": "Container Instances (ACI)", "c": "a" },
+      { "x": 8, "y": 72, "w": 300, "h": 54, "t": ["Scale by load or to zero\nsplit traffic between revisions", "Load par ya zero tak scale\nrevisions mein traffic taqseem"] },
+      { "x": 392, "y": 72, "w": 240, "h": 54, "t": "Container Apps", "c": "ok" },
+      { "x": 8, "y": 136, "w": 300, "h": 54, "t": ["A web app with slots\nit can also run a container", "Slots wali web app\ncontainer bhi chala sakti hai"] },
+      { "x": 392, "y": 136, "w": 240, "h": 54, "t": "App Service", "c": "a" },
+      { "x": 8, "y": 200, "w": 300, "h": 54, "t": ["Full control of Kubernetes\nnot on the AZ-104 outline", "Kubernetes ka poora control\nAZ-104 outline mein nahi"] },
+      { "x": 392, "y": 200, "w": 240, "h": 54, "t": "AKS", "c": "warn" }
+    ],
+    "lines": [
+      { "p": [308, 35, 392, 35] },
+      { "p": [308, 99, 392, 99] },
+      { "p": [308, 163, 392, 163] },
+      { "p": [308, 227, 392, 227] }
+    ]
+  },
+  "app-plan": {
+    "w": 640,
+    "h": 212,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 624, "h": 196, "t": ["App Service plan: S1, 3 instances\nthis is what you pay for", "App Service plan: S1, 3 instances\npaisa is ka lagta hai"], "top": true },
+      { "x": 24, "y": 60, "w": 184, "h": 130, "t": "Instance 1", "top": true },
+      { "x": 38, "y": 92, "w": 156, "h": 36, "t": "Shop app", "c": "a" },
+      { "x": 38, "y": 140, "w": 156, "h": 36, "t": "Blog app", "c": "ok" },
+      { "x": 228, "y": 60, "w": 184, "h": 130, "t": "Instance 2", "top": true },
+      { "x": 242, "y": 92, "w": 156, "h": 36, "t": "Shop app", "c": "a" },
+      { "x": 242, "y": 140, "w": 156, "h": 36, "t": "Blog app", "c": "ok" },
+      { "x": 432, "y": 60, "w": 184, "h": 130, "t": "Instance 3", "top": true },
+      { "x": 446, "y": 92, "w": 156, "h": 36, "t": "Shop app", "c": "a" },
+      { "x": 446, "y": 140, "w": 156, "h": 36, "t": "Blog app", "c": "ok" }
+    ]
+  },
+  "slots": {
+    "w": 640,
+    "h": 196,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 270, "h": 180, "t": ["Before the swap", "Swap se pehle"], "top": true },
+      { "x": 24, "y": 44, "w": 238, "h": 56, "t": ["Production\nversion 1, live database", "Production\nversion 1, live database"], "c": "ok" },
+      { "x": 24, "y": 116, "w": 238, "h": 56, "t": "Staging\nversion 2, test database", "c": "warn" },
+      { "x": 362, "y": 8, "w": 270, "h": 180, "t": ["After the swap", "Swap ke baad"], "top": true },
+      { "x": 378, "y": 44, "w": 238, "h": 56, "t": "Production\nversion 2, live database", "c": "ok" },
+      { "x": 378, "y": 116, "w": 238, "h": 56, "t": "Staging\nversion 1, test database", "c": "warn" }
+    ],
+    "lines": [
+      { "p": [262, 72, 378, 144] },
+      { "p": [262, 144, 378, 72], "c": "a" }
+    ]
+  },
+  "app-network": {
+    "w": 640,
+    "h": 230,
+    "boxes": [
+      { "x": 8, "y": 20, "w": 170, "h": 52, "t": "Internet users\naccess restrictions" },
+      { "x": 8, "y": 158, "w": 170, "h": 52, "t": ["Users in the VNet\nprivate endpoint", "VNet ke users\nprivate endpoint"], "c": "ok" },
+      { "x": 250, "y": 75, "w": 140, "h": 80, "t": ["App Service\nyour web app", "App Service\naap ki web app"], "c": "a" },
+      { "x": 462, "y": 20, "w": 170, "h": 52, "t": ["Database in the VNet\nVNet integration", "VNet ka database\nVNet integration"], "c": "a" },
+      { "x": 462, "y": 158, "w": 170, "h": 52, "t": "On-premises host\nHybrid Connections" }
+    ],
+    "lines": [
+      { "p": [178, 46, 214, 46, 214, 98, 250, 98] },
+      { "p": [178, 184, 214, 184, 214, 132, 250, 132], "c": "ok" },
+      { "p": [390, 98, 426, 98, 426, 46, 462, 46], "c": "a" },
+      { "p": [390, 132, 426, 132, 426, 184, 462, 184] }
+    ],
+    "labels": [
+      { "x": 93, "y": 120, "t": ["Into the app →", "App ke andar →"], "c": "ok" },
+      { "x": 547, "y": 120, "t": ["→ Out of the app", "→ App se bahar"], "c": "a" }
+    ]
+  },
+  "vnet-parts": {
+    "w": 640,
+    "h": 246,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 624, "h": 230, "t": "Region: West Europe", "top": true },
+      { "x": 24, "y": 38, "w": 592, "h": 186, "t": "VNet 10.1.0.0/16", "c": "a", "top": true },
+      { "x": 40, "y": 72, "w": 176, "h": 138, "t": "Subnet: web\n10.1.1.0/24", "top": true },
+      { "x": 54, "y": 118, "w": 148, "h": 34, "t": "VM" },
+      { "x": 54, "y": 162, "w": 148, "h": 34, "t": "VM" },
+      { "x": 260, "y": 72, "w": 176, "h": 138, "t": "Subnet: db\n10.1.2.0/24", "top": true },
+      { "x": 274, "y": 118, "w": 148, "h": 34, "t": "VM" },
+      { "x": 274, "y": 162, "w": 148, "h": 34, "t": "VM" },
+      { "x": 452, "y": 72, "w": 150, "h": 138, "t": "GatewaySubnet\n10.1.255.0/27", "top": true },
+      { "x": 464, "y": 118, "w": 126, "h": 78, "t": ["VPN gateway\nexact name!", "VPN gateway\nnaam bilkul yahi!"], "c": "warn" }
+    ],
+    "lines": [
+      { "p": [202, 135, 274, 135], "c": "ok", "both": true }
+    ]
+  },
+  "subnet-ips": {
+    "w": 640,
+    "h": 140,
+    "boxes": [
+      { "x": 8, "y": 38, "w": 78, "h": 60, "t": "x.x.x.0\nnetwork", "c": "bad" },
+      { "x": 92, "y": 38, "w": 78, "h": 60, "t": "x.x.x.1\ngateway", "c": "bad" },
+      { "x": 176, "y": 38, "w": 78, "h": 60, "t": "x.x.x.2\nDNS", "c": "bad" },
+      { "x": 260, "y": 38, "w": 78, "h": 60, "t": "x.x.x.3\nDNS", "c": "bad" },
+      { "x": 344, "y": 38, "w": 204, "h": 60, "t": ["x.x.x.4 to 254\n251 for your machines", "x.x.x.4 se 254\n251 aap ki machines ke"], "c": "ok" },
+      { "x": 554, "y": 38, "w": 78, "h": 60, "t": "x.x.x.255\nbroadcast", "c": "bad" }
+    ],
+    "labels": [
+      { "x": 8, "y": 24, "t": ["A /24 subnet: 256 addresses", "/24 subnet: 256 addresses"], "start": true },
+      { "x": 8, "y": 124, "t": ["Red: 5 addresses that Azure keeps", "Laal: 5 addresses jo Azure rakhta hai"], "c": "bad", "start": true, "plain": true }
+    ]
+  },
+  "nat-gateway": {
+    "w": 640,
+    "h": 190,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 210, "h": 174, "t": "Subnet", "top": true },
+      { "x": 28, "y": 44, "w": 170, "h": 50, "t": ["VM 1\nno public IP", "VM 1\npublic IP nahi"] },
+      { "x": 28, "y": 114, "w": 170, "h": 50, "t": ["VM 2\nno public IP", "VM 2\npublic IP nahi"] },
+      { "x": 300, "y": 62, "w": 150, "h": 70, "t": ["NAT gateway\nits own public IP", "NAT gateway\napna public IP"], "c": "a" },
+      { "x": 532, "y": 62, "w": 100, "h": 70, "t": "Internet" }
+    ],
+    "lines": [
+      { "p": [198, 69, 256, 69, 256, 86, 300, 86] },
+      { "p": [198, 139, 256, 139, 256, 108, 300, 108] },
+      { "p": [450, 84, 532, 84], "c": "ok" },
+      { "p": [532, 112, 480, 112], "c": "bad" }
+    ],
+    "labels": [
+      { "x": 466, "y": 117, "t": "✗", "c": "bad" }
+    ]
+  },
+  "route-choice": {
+    "w": 640,
+    "h": 240,
+    "boxes": [
+      { "x": 8, "y": 90, "w": 150, "h": 60, "t": ["Packet\nto 10.1.2.5", "Packet\n10.1.2.5 ke liye"], "c": "a" },
+      { "x": 230, "y": 8, "w": 230, "h": 52, "t": ["10.1.2.0/24\n✓ the most specific", "10.1.2.0/24\n✓ sab se khaas"], "c": "ok" },
+      { "x": 230, "y": 94, "w": 230, "h": 52, "t": ["10.1.0.0/16\nmatches, but is wider", "10.1.0.0/16\nmilti hai, lekin bari hai"] },
+      { "x": 230, "y": 180, "w": 230, "h": 52, "t": ["0.0.0.0/0\nmatches everything", "0.0.0.0/0\nsab se milti hai"] },
+      { "x": 512, "y": 8, "w": 120, "h": 52, "t": "Virtual\nnetwork", "c": "ok" }
+    ],
+    "lines": [
+      { "p": [158, 104, 194, 104, 194, 34, 230, 34], "c": "ok" },
+      { "p": [158, 120, 230, 120], "dash": true },
+      { "p": [158, 136, 194, 136, 194, 206, 230, 206], "dash": true },
+      { "p": [460, 34, 512, 34], "c": "ok" }
+    ],
+    "labels": [
+      { "x": 480, "y": 125, "t": "✗", "c": "bad" },
+      { "x": 480, "y": 211, "t": "✗", "c": "bad" }
+    ]
+  },
+  "vpn-s2s": {
+    "w": 640,
+    "h": 226,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 196, "h": 210, "t": "Office\n192.168.0.0/16", "top": true },
+      { "x": 24, "y": 60, "w": 164, "h": 50, "t": "VPN device\npublic IP" },
+      { "x": 24, "y": 150, "w": 164, "h": 50, "t": "Servers" },
+      { "x": 436, "y": 8, "w": 196, "h": 210, "t": "VNet\n10.1.0.0/16", "top": true },
+      { "x": 452, "y": 60, "w": 164, "h": 50, "t": "VPN gateway\nin GatewaySubnet", "c": "a" },
+      { "x": 452, "y": 150, "w": 164, "h": 50, "t": "VMs" },
+      { "x": 220, "y": 134, "w": 200, "h": 72, "t": ["Local network gateway\nin Azure: public IP and\nranges of the office", "Local network gateway\nAzure mein: office ka\npublic IP aur ranges"], "c": "warn" }
+    ],
+    "lines": [
+      { "p": [188, 85, 452, 85], "c": "ok", "both": true },
+      { "p": [106, 150, 106, 110], "both": true },
+      { "p": [534, 110, 534, 150], "both": true },
+      { "p": [320, 134, 320, 91], "c": "warn", "dash": true }
+    ],
+    "labels": [
+      { "x": 320, "y": 56, "t": ["Connection\nIPsec + shared key", "Connection\nIPsec + shared key"], "c": "ok" }
+    ]
+  },
+  "nsg-priority": {
+    "w": 640,
+    "h": 230,
+    "boxes": [
+      { "x": 8, "y": 88, "w": 110, "h": 56, "t": "Packet\nport 3389", "c": "a" },
+      { "x": 170, "y": 8, "w": 250, "h": 40, "t": "100 · Allow · port 443" },
+      { "x": 170, "y": 66, "w": 250, "h": 40, "t": "200 · Deny · port 3389", "c": "bad" },
+      { "x": 170, "y": 124, "w": 250, "h": 40, "t": "300 · Allow · port 3389" },
+      { "x": 170, "y": 182, "w": 250, "h": 40, "t": "65500 · DenyAllInBound" }
+    ],
+    "lines": [
+      { "p": [118, 116, 144, 116, 144, 28, 170, 28], "c": "a" },
+      { "p": [295, 48, 295, 66], "c": "a" }
+    ],
+    "labels": [
+      { "x": 434, "y": 33, "t": ["no match, go on", "nahi mili, aage"], "start": true, "plain": true },
+      { "x": 434, "y": 91, "t": ["✗ match: stop here", "✗ mil gayi: yahin ruk"], "c": "bad", "start": true },
+      { "x": 434, "y": 149, "t": ["never read", "kabhi nahi parhi"], "start": true, "plain": true },
+      { "x": 434, "y": 207, "t": ["never read", "kabhi nahi parhi"], "start": true, "plain": true }
+    ]
+  },
+  "asg": {
+    "w": 640,
+    "h": 186,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 250, "h": 170, "t": "asg-web", "c": "a", "top": true },
+      { "x": 24, "y": 44, "w": 102, "h": 44, "t": "Web1" },
+      { "x": 140, "y": 44, "w": 102, "h": 44, "t": "Web2" },
+      { "x": 24, "y": 108, "w": 218, "h": 50, "t": ["Web3\nnew: the rule already works", "Web3\nnaya: rule pehle se chalta hai"] },
+      { "x": 382, "y": 8, "w": 250, "h": 170, "t": "asg-db", "c": "ok", "top": true },
+      { "x": 398, "y": 70, "w": 102, "h": 44, "t": "Db1" },
+      { "x": 514, "y": 70, "w": 102, "h": 44, "t": "Db2" }
+    ],
+    "lines": [
+      { "p": [258, 93, 382, 93], "c": "ok" }
+    ],
+    "labels": [
+      { "x": 320, "y": 64, "t": "Allow\nport 1433", "c": "ok" }
+    ]
+  },
+  "bastion": {
+    "w": 640,
+    "h": 196,
+    "boxes": [
+      { "x": 8, "y": 60, "w": 120, "h": 64, "t": ["You\nin the browser", "Aap\nbrowser mein"] },
+      { "x": 220, "y": 8, "w": 412, "h": 180, "t": "VNet", "top": true },
+      { "x": 236, "y": 60, "w": 166, "h": 64, "t": "Bastion\nAzureBastionSubnet", "c": "a" },
+      { "x": 480, "y": 60, "w": 136, "h": 64, "t": ["VM\nno public IP", "VM\npublic IP nahi"], "c": "ok" }
+    ],
+    "lines": [
+      { "p": [128, 92, 236, 92], "c": "ok" },
+      { "p": [402, 92, 480, 92], "c": "ok" },
+      { "p": [68, 124, 68, 158, 196, 158], "c": "bad", "dash": true }
+    ],
+    "labels": [
+      { "x": 174, "y": 82, "t": "TLS 443", "c": "ok", "plain": true },
+      { "x": 441, "y": 82, "t": "RDP / SSH", "c": "ok", "plain": true },
+      { "x": 208, "y": 163, "t": "✗", "c": "bad" },
+      { "x": 78, "y": 178, "t": ["RDP 3389 directly", "seedha RDP 3389"], "c": "bad", "start": true, "plain": true }
+    ]
+  },
+  "pe-dns": {
+    "w": 640,
+    "h": 236,
+    "boxes": [
+      { "x": 8, "y": 30, "w": 140, "h": 56, "t": ["VM\nasks for the name", "VM\nnaam poochti hai"] },
+      { "x": 216, "y": 30, "w": 180, "h": 56, "t": "Azure DNS\n168.63.129.16", "c": "a" },
+      { "x": 456, "y": 12, "w": 176, "h": 92, "t": ["Private DNS zone\nprivatelink.blob…\nlinked to the VNet\nacct → 10.1.1.5", "Private DNS zone\nprivatelink.blob…\nVNet se linked\nacct → 10.1.1.5"], "c": "ok" },
+      { "x": 8, "y": 170, "w": 140, "h": 56, "t": "Office PC\non-premises" },
+      { "x": 216, "y": 170, "w": 180, "h": 56, "t": ["DNS Private Resolver\nin the VNet", "DNS Private Resolver\nVNet mein"], "c": "warn" },
+      { "x": 456, "y": 170, "w": 176, "h": 56, "t": "Private endpoint\n10.1.1.5", "c": "ok" }
+    ],
+    "lines": [
+      { "p": [148, 58, 216, 58], "c": "a" },
+      { "p": [396, 58, 456, 58], "c": "a" },
+      { "p": [148, 198, 216, 198], "c": "warn" },
+      { "p": [306, 170, 306, 86], "c": "warn" },
+      { "p": [544, 104, 544, 170], "c": "ok", "dash": true }
+    ]
+  },
+  "dns-delegation": {
+    "w": 640,
+    "h": 220,
+    "boxes": [
+      { "x": 8, "y": 20, "w": 180, "h": 60, "t": ["Registrar\nyou bought contoso.com", "Registrar\ncontoso.com yahan se li"] },
+      { "x": 400, "y": 20, "w": 232, "h": 60, "t": ["Azure DNS zone: contoso.com\nyour records are here", "Azure DNS zone: contoso.com\naap ke records yahan"], "c": "a" },
+      { "x": 8, "y": 150, "w": 180, "h": 60, "t": ["Browser\nwww.contoso.com?", "Browser\nwww.contoso.com?"] }
+    ],
+    "lines": [
+      { "p": [188, 50, 400, 50], "c": "ok" },
+      { "p": [98, 150, 98, 80] },
+      { "p": [188, 180, 516, 180, 516, 80] }
+    ],
+    "labels": [
+      { "x": 294, "y": 40, "t": ["the 4 name servers", "4 name servers"], "c": "ok", "plain": true },
+      { "x": 108, "y": 120, "t": ["1. who knows it?", "1. kis ko pata hai?"], "start": true, "plain": true },
+      { "x": 350, "y": 170, "t": ["2. ask Azure: it answers with the address", "2. Azure se poocho: woh address deta hai"], "plain": true }
+    ]
+  },
+  "private-zone": {
+    "w": 640,
+    "h": 236,
+    "boxes": [
+      { "x": 200, "y": 8, "w": 240, "h": 58, "t": "Private DNS zone\ncorp.local", "c": "a" },
+      { "x": 8, "y": 152, "w": 184, "h": 76, "t": ["VNet A\nlink + auto-registration\n✓ its VMs are added", "VNet A\nlink + auto-registration\n✓ VMs khud jud jati hain"], "c": "ok" },
+      { "x": 222, "y": 152, "w": 184, "h": 76, "t": ["VNet B\nonly a link\n✓ finds the names", "VNet B\nsirf link\n✓ naam mil jate hain"], "c": "ok" },
+      { "x": 448, "y": 152, "w": 184, "h": 76, "t": ["VNet C\nno link, only peered\n✗ finds nothing", "VNet C\nlink nahi, sirf peering\n✗ kuch nahi milta"], "c": "bad" }
+    ],
+    "lines": [
+      { "p": [240, 66, 240, 108, 100, 108, 100, 152], "c": "ok", "both": true },
+      { "p": [314, 152, 314, 66], "c": "ok" },
+      { "p": [406, 190, 448, 190], "both": true }
+    ],
+    "labels": [
+      { "x": 427, "y": 140, "t": "peering", "plain": true }
+    ]
+  },
+  "lb-parts": {
+    "w": 640,
+    "h": 262,
+    "boxes": [
+      { "x": 8, "y": 84, "w": 84, "h": 60, "t": "Clients" },
+      { "x": 130, "y": 84, "w": 136, "h": 60, "t": ["Frontend IP\npublic or private", "Frontend IP\npublic ya private"], "c": "a" },
+      { "x": 304, "y": 84, "w": 110, "h": 60, "t": "Rule\n80 → 8080", "c": "a" },
+      { "x": 462, "y": 8, "w": 170, "h": 184, "t": "Backend pool", "top": true },
+      { "x": 478, "y": 40, "w": 138, "h": 40, "t": "✓ VM1", "c": "ok" },
+      { "x": 478, "y": 90, "w": 138, "h": 40, "t": "✓ VM2", "c": "ok" },
+      { "x": 478, "y": 140, "w": 138, "h": 40, "t": "✗ VM3", "c": "bad" },
+      { "x": 462, "y": 216, "w": 170, "h": 40, "t": "Health probe", "c": "warn" }
+    ],
+    "lines": [
+      { "p": [92, 114, 130, 114] },
+      { "p": [266, 114, 304, 114] },
+      { "p": [414, 100, 442, 100, 442, 60, 478, 60], "c": "ok" },
+      { "p": [414, 110, 478, 110], "c": "ok" },
+      { "p": [547, 216, 547, 192], "c": "warn" }
+    ]
+  },
+  "app-gateway": {
+    "w": 640,
+    "h": 206,
+    "boxes": [
+      { "x": 8, "y": 74, "w": 120, "h": 58, "t": "User\ncontoso.com/…" },
+      { "x": 190, "y": 50, "w": 170, "h": 104, "t": ["Application Gateway\nreads the web address\nWAF blocks attacks", "Application Gateway\nweb address parhta hai\nWAF hamle rokta hai"], "c": "a" },
+      { "x": 462, "y": 8, "w": 170, "h": 50, "t": ["Image servers\n/images/*", "Image servers\n/images/*"], "c": "ok" },
+      { "x": 462, "y": 77, "w": 170, "h": 50, "t": "API servers\n/api/*", "c": "ok" },
+      { "x": 462, "y": 146, "w": 170, "h": 50, "t": ["Web servers\neverything else", "Web servers\nbaqi sab"], "c": "ok" }
+    ],
+    "lines": [
+      { "p": [128, 102, 190, 102] },
+      { "p": [360, 84, 411, 84, 411, 33, 462, 33] },
+      { "p": [360, 102, 462, 102] },
+      { "p": [360, 120, 411, 120, 411, 171, 462, 171] }
+    ]
+  },
+  "troubleshoot": {
+    "w": 640,
+    "h": 186,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 138, "h": 64, "t": ["1. Name\nnslookup", "1. Naam\nnslookup"], "c": "a" },
+      { "x": 170, "y": 8, "w": 138, "h": 64, "t": "2. Route\nNext hop", "c": "a" },
+      { "x": 332, "y": 8, "w": 138, "h": 64, "t": "3. Filter\nIP flow verify", "c": "a" },
+      { "x": 494, "y": 8, "w": 138, "h": 64, "t": ["4. Target\nis it listening?", "4. Target\nservice sun rahi hai?"], "c": "a" },
+      { "x": 8, "y": 118, "w": 138, "h": 60, "t": ["✗ wrong address\nDNS or VNet link", "✗ ghalat address\nDNS ya VNet link"], "c": "bad" },
+      { "x": 170, "y": 118, "w": 138, "h": 60, "t": ["✗ None\na route drops it", "✗ None\nroute gira deti hai"], "c": "bad" },
+      { "x": 332, "y": 118, "w": 138, "h": 60, "t": ["✗ Deny\nit names the rule", "✗ Deny\nrule ka naam milta"], "c": "bad" },
+      { "x": 494, "y": 118, "w": 138, "h": 60, "t": ["✗ no answer\nservice or firewall", "✗ jawab nahi\nservice ya firewall"], "c": "bad" }
+    ],
+    "lines": [
+      { "p": [146, 40, 170, 40], "c": "ok" },
+      { "p": [308, 40, 332, 40], "c": "ok" },
+      { "p": [470, 40, 494, 40], "c": "ok" },
+      { "p": [77, 72, 77, 118], "c": "bad" },
+      { "p": [239, 72, 239, 118], "c": "bad" },
+      { "p": [401, 72, 401, 118], "c": "bad" },
+      { "p": [563, 72, 563, 118], "c": "bad" }
+    ]
+  },
+  "flow-verify": {
+    "w": 640,
+    "h": 156,
+    "boxes": [
+      { "x": 8, "y": 40, "w": 100, "h": 70, "t": "Web1" },
+      { "x": 154, "y": 40, "w": 136, "h": 70, "t": ["NSG of Web1\noutbound", "Web1 ka NSG\noutbound"], "c": "ok" },
+      { "x": 350, "y": 40, "w": 136, "h": 70, "t": ["NSG of Sql1\ninbound", "Sql1 ka NSG\ninbound"], "c": "bad" },
+      { "x": 532, "y": 40, "w": 100, "h": 70, "t": "Sql1\nport 1433" }
+    ],
+    "lines": [
+      { "p": [108, 75, 154, 75], "c": "ok" },
+      { "p": [290, 75, 350, 75], "c": "ok" },
+      { "p": [486, 75, 532, 75], "dash": true }
+    ],
+    "labels": [
+      { "x": 222, "y": 26, "t": "✓ Allow", "c": "ok" },
+      { "x": 418, "y": 26, "t": "✗ Deny", "c": "bad" },
+      { "x": 418, "y": 134, "t": "DenyAllInBound", "c": "bad", "plain": true }
+    ]
+  },
+  "monitor-sources": {
+    "w": 640,
+    "h": 268,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 170, "h": 54, "t": ["Every resource\nCPU, requests", "Har resource\nCPU, requests"] },
+      { "x": 462, "y": 8, "w": 170, "h": 54, "t": ["Platform metrics\n93 days, free", "Platform metrics\n93 din, free"], "c": "ok" },
+      { "x": 8, "y": 110, "w": 170, "h": 54, "t": ["Inside the resource\nwho read the blob?", "Resource ke andar\nblob kis ne parha?"] },
+      { "x": 230, "y": 110, "w": 170, "h": 54, "t": "Diagnostic setting", "c": "a" },
+      { "x": 8, "y": 206, "w": 170, "h": 54, "t": ["Guest OS of a VM\ndisk space, event log", "VM ka guest OS\ndisk space, event log"] },
+      { "x": 230, "y": 206, "w": 170, "h": 54, "t": "Azure Monitor Agent\n+ data collection rule", "c": "a" },
+      { "x": 462, "y": 110, "w": 170, "h": 150, "t": ["Log Analytics\nworkspace\n\nquery with KQL", "Log Analytics\nworkspace\n\nKQL se query"], "c": "a" }
+    ],
+    "lines": [
+      { "p": [178, 35, 462, 35], "c": "ok" },
+      { "p": [178, 137, 230, 137] },
+      { "p": [400, 137, 462, 137], "c": "a" },
+      { "p": [178, 233, 230, 233] },
+      { "p": [400, 233, 462, 233], "c": "a" }
+    ],
+    "labels": [
+      { "x": 320, "y": 25, "t": ["nothing to set up", "kuch set up nahi"], "c": "ok", "plain": true }
+    ]
+  },
+  "kql": {
+    "w": 640,
+    "h": 122,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 138, "h": 60, "t": ["Event\nthe table", "Event\ntable"] },
+      { "x": 170, "y": 8, "w": 138, "h": 60, "t": ["where\nonly the last day", "where\nsirf aakhri din"], "c": "a" },
+      { "x": 332, "y": 8, "w": 138, "h": 60, "t": ["summarize\ncount per computer", "summarize\ncomputer ka count"], "c": "a" },
+      { "x": 494, "y": 8, "w": 138, "h": 60, "t": ["top 10\nthe highest first", "top 10\nsab se zyada pehle"], "c": "a" }
+    ],
+    "lines": [
+      { "p": [146, 38, 170, 38] },
+      { "p": [308, 38, 332, 38] },
+      { "p": [470, 38, 494, 38] }
+    ],
+    "labels": [
+      { "x": 77, "y": 96, "t": "1,000,000 rows", "plain": true },
+      { "x": 239, "y": 96, "t": "5,000 rows", "plain": true },
+      { "x": 401, "y": 96, "t": "40 rows", "plain": true },
+      { "x": 563, "y": 96, "t": "10 rows", "plain": true }
+    ]
+  },
+  "alert-kinds": {
+    "w": 640,
+    "h": 306,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 300, "h": 50, "t": ["A number of the platform\nCPU over 80% for 5 minutes", "Platform ka number\nCPU 5 minute tak 80% se upar"] },
+      { "x": 392, "y": 8, "w": 240, "h": 50, "t": "Metric alert", "c": "a" },
+      { "x": 8, "y": 68, "w": 300, "h": 50, "t": ["Text or guest data\nmore than 5 errors in 10 minutes", "Text ya guest data\n10 minute mein 5 se zyada errors"] },
+      { "x": 392, "y": 68, "w": 240, "h": 50, "t": "Log search alert", "c": "a" },
+      { "x": 8, "y": 128, "w": 300, "h": 50, "t": ["Somebody did something\na VM was deleted", "Kisi ne kuch kiya\nVM delete hui"] },
+      { "x": 392, "y": 128, "w": 240, "h": 50, "t": "Activity log alert", "c": "a" },
+      { "x": 8, "y": 188, "w": 300, "h": 50, "t": ["Azure has a problem\nin my region", "Azure mein masla\nmere region mein"] },
+      { "x": 392, "y": 188, "w": 240, "h": 50, "t": "Service health alert", "c": "warn" },
+      { "x": 8, "y": 248, "w": 300, "h": 50, "t": ["My VM is unavailable\nbecause of the platform", "Meri VM band hai\nplatform ki wajah se"] },
+      { "x": 392, "y": 248, "w": 240, "h": 50, "t": "Resource health alert", "c": "warn" }
+    ],
+    "lines": [
+      { "p": [308, 33, 392, 33] },
+      { "p": [308, 93, 392, 93] },
+      { "p": [308, 153, 392, 153] },
+      { "p": [308, 213, 392, 213] },
+      { "p": [308, 273, 392, 273] }
+    ]
+  },
+  "alert-flow": {
+    "w": 640,
+    "h": 222,
+    "boxes": [
+      { "x": 8, "y": 26, "w": 120, "h": 64, "t": "Alert rule\nCPU > 80%", "c": "a" },
+      { "x": 170, "y": 26, "w": 120, "h": 64, "t": ["Alert fires\nyou can see it", "Alert fire hua\ndikhta hai"], "c": "warn" },
+      { "x": 332, "y": 16, "w": 154, "h": 84, "t": ["Processing rule?\nmaintenance on\nSaturday, 22 to 2", "Processing rule?\nHafte ki maintenance\n22 se 2 baje"], "c": "a" },
+      { "x": 532, "y": 26, "w": 100, "h": 64, "t": "Action\ngroup", "c": "ok" },
+      { "x": 300, "y": 160, "w": 216, "h": 54, "t": ["Nobody is told\nbut the alert is there", "Kisi ko khabar nahi\nlekin alert maujood hai"], "c": "bad" },
+      { "x": 532, "y": 160, "w": 100, "h": 54, "t": "Email,\nrunbook", "c": "ok" }
+    ],
+    "lines": [
+      { "p": [128, 58, 170, 58] },
+      { "p": [290, 58, 332, 58] },
+      { "p": [486, 58, 532, 58], "c": "ok" },
+      { "p": [409, 100, 409, 160], "c": "bad" },
+      { "p": [582, 90, 582, 160], "c": "ok" }
+    ],
+    "labels": [
+      { "x": 507, "y": 48, "t": ["no", "nahi"], "c": "ok", "plain": true },
+      { "x": 419, "y": 134, "t": ["yes", "haan"], "c": "bad", "start": true, "plain": true }
+    ]
+  },
+  "flow-logs": {
+    "w": 640,
+    "h": 82,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 132, "h": 66, "t": ["VNet\nflow logs are on", "VNet\nflow logs on"] },
+      { "x": 170, "y": 8, "w": 138, "h": 66, "t": ["Storage account\nin the same region", "Storage account\nusi region mein"], "c": "a" },
+      { "x": 338, "y": 8, "w": 138, "h": 66, "t": ["Traffic Analytics\nreads the logs", "Traffic Analytics\nlogs parhta hai"], "c": "a" },
+      { "x": 506, "y": 8, "w": 126, "h": 66, "t": "Log Analytics\nworkspace", "c": "ok" }
+    ],
+    "lines": [
+      { "p": [140, 41, 170, 41] },
+      { "p": [308, 41, 338, 41] },
+      { "p": [476, 41, 506, 41] }
+    ]
+  },
+  "vaults": {
+    "w": 640,
+    "h": 244,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 304, "h": 228, "t": "Recovery Services vault", "c": "a", "top": true },
+      { "x": 328, "y": 8, "w": 304, "h": 228, "t": "Backup vault", "c": "ok", "top": true },
+      { "x": 24, "y": 38, "w": 272, "h": 32, "t": ["Azure VMs", "Azure VMs"] },
+      { "x": 24, "y": 77, "w": 272, "h": 32, "t": ["SQL and SAP HANA in VMs", "VMs mein SQL aur SAP HANA"] },
+      { "x": 24, "y": 116, "w": 272, "h": 32, "t": "Azure Files" },
+      { "x": 24, "y": 155, "w": 272, "h": 32, "t": "On-premises (MARS, MABS)" },
+      { "x": 24, "y": 194, "w": 272, "h": 32, "t": "Site Recovery" },
+      { "x": 344, "y": 38, "w": 272, "h": 32, "t": "Blobs" },
+      { "x": 344, "y": 77, "w": 272, "h": 32, "t": "Managed disks" },
+      { "x": 344, "y": 116, "w": 272, "h": 32, "t": "PostgreSQL" },
+      { "x": 344, "y": 155, "w": 272, "h": 32, "t": "Kubernetes" }
+    ]
+  },
+  "backup-path": {
+    "w": 640,
+    "h": 194,
+    "boxes": [
+      { "x": 8, "y": 26, "w": 120, "h": 64, "t": "VM", "c": "a" },
+      { "x": 196, "y": 26, "w": 176, "h": 64, "t": ["Snapshot near the VM\nStandard policy: 1 to 5 days", "Snapshot VM ke paas\nStandard policy: 1 se 5 din"], "c": "a" },
+      { "x": 446, "y": 26, "w": 186, "h": 64, "t": ["Vault\ndaily, weekly … yearly", "Vault\ndaily, weekly … yearly"], "c": "ok" }
+    ],
+    "lines": [
+      { "p": [128, 58, 196, 58] },
+      { "p": [372, 58, 446, 58] },
+      { "p": [284, 90, 284, 128, 86, 128, 86, 90], "c": "a" },
+      { "p": [539, 90, 539, 176, 44, 176, 44, 90], "c": "ok" }
+    ],
+    "labels": [
+      { "x": 185, "y": 118, "t": ["instant restore: fast", "instant restore: tez"], "c": "a", "plain": true },
+      { "x": 320, "y": 166, "t": ["restore from the vault: slower", "vault se restore: zyada waqt"], "c": "ok", "plain": true }
+    ]
+  },
+  "asr-flow": {
+    "w": 640,
+    "h": 226,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 290, "h": 210, "t": "West Europe (source)", "top": true },
+      { "x": 24, "y": 44, "w": 258, "h": 58, "t": ["VM\nwith the Mobility service", "VM\nMobility service ke sath"], "c": "a" },
+      { "x": 24, "y": 146, "w": 258, "h": 56, "t": ["Cache storage account\nthe changes stop here first", "Cache storage account\nbadlao pehle yahan aata hai"], "c": "warn" },
+      { "x": 342, "y": 8, "w": 290, "h": 210, "t": "North Europe (target)", "top": true },
+      { "x": 358, "y": 44, "w": 258, "h": 58, "t": ["VM\nis created only at failover", "VM\nsirf failover par banti hai"] },
+      { "x": 358, "y": 146, "w": 258, "h": 56, "t": ["Disks\nupdated all the time", "Disks\nhar waqt update hoti hain"], "c": "ok" }
+    ],
+    "lines": [
+      { "p": [153, 102, 153, 146] },
+      { "p": [282, 174, 358, 174], "c": "ok" },
+      { "p": [487, 146, 487, 102], "dash": true }
+    ]
+  },
+  "failover-steps": {
+    "w": 640,
+    "h": 136,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 112, "h": 60, "t": ["1. Failover\nstart over there", "1. Failover\nwahan chalayen"], "c": "warn" },
+      { "x": 136, "y": 8, "w": 112, "h": 60, "t": ["2. Commit\nmake it final", "2. Commit\npakka karein"], "c": "a" },
+      { "x": 264, "y": 8, "w": 112, "h": 60, "t": ["3. Re-protect\ncopy backwards", "3. Re-protect\nulti copy"], "c": "a" },
+      { "x": 392, "y": 8, "w": 112, "h": 60, "t": ["4. Failback\ngo home", "4. Failback\nghar wapas"], "c": "warn" },
+      { "x": 520, "y": 8, "w": 112, "h": 60, "t": ["5. Re-protect\nas at the start", "5. Re-protect\npehle jaisa"], "c": "a" },
+      { "x": 8, "y": 86, "w": 368, "h": 42, "t": ["VMs run in North Europe", "VMs North Europe mein chalti hain"], "c": "warn" },
+      { "x": 392, "y": 86, "w": 240, "h": 42, "t": ["VMs run in West Europe", "VMs phir West Europe mein"], "c": "ok" }
+    ],
+    "lines": [
+      { "p": [120, 38, 136, 38] },
+      { "p": [248, 38, 264, 38] },
+      { "p": [376, 38, 392, 38] },
+      { "p": [504, 38, 520, 38] }
+    ]
   }
 }

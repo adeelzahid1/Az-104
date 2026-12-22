@@ -1,0 +1,104 @@
+@let tx = t();
+@let tc = tx.cards;
+@let ts = tx.study;
+
+@if (failed()) {
+  <h1>{{ title() }}</h1>
+  <app-load-error />
+} @else if (!loaded()) {
+  <h1>{{ title() }}</h1>
+  <app-loader [text]="tc.loading" />
+} @else if (!deck()) {
+  <h1>{{ tc.title }}</h1>
+  <p class="muted">{{ tc.lead(total()) }}</p>
+  <div class="row">
+    <a class="btn" [class.primary]="dueCount()" routerLink="/cards" [queryParams]="{ s: 'due' }">{{ tc.due }} ({{ dueCount() }})</a>
+    <a class="btn" routerLink="/cards" [queryParams]="{ s: 'all' }">{{ tc.mixed }} ({{ total() }})</a>
+  </div>
+  @for (d of domains(); track d.id) {
+    <h2>{{ d.id }}. {{ tx.domains[d.id] }}</h2>
+    <div class="decks">
+      @for (x of d.decks; track x.id) {
+        <a class="card deck" routerLink="/cards" [queryParams]="{ s: x.id }">
+          <span class="num">{{ x.id }}</span>
+          <strong>{{ x.name }}</strong>
+          <span class="meter" aria-hidden="true"><span [style.width.%]="(100 * x.known) / (x.total || 1)"></span></span>
+          <span class="muted small">{{ tc.known(x.known, x.total) }}</span>
+        </a>
+      }
+    </div>
+  }
+} @else {
+  <div class="player">
+    <p class="full-hide"><a routerLink="/cards">← {{ tc.decks }}</a></p>
+    <h1 class="full-hide">{{ title() }}</h1>
+
+    @if (current(); as c) {
+      <div class="line">
+        <p class="muted" role="status">{{ ts.cardOf(pos() + 1, queue().length) }}</p>
+        <app-full-screen-button class="full-hide" />
+      </div>
+      <progress class="bar" [value]="pos() + 1" [max]="queue().length" aria-hidden="true"></progress>
+
+      @for (turn of turns(); track turn) {
+        <div class="flip" [class.on]="flipped()" (click)="flip()" (touchstart)="touchStart($event)" (touchend)="touchEnd($event)">
+          <div class="card face front" [attr.inert]="flipped() ? '' : null">
+            <p class="eyebrow">{{ c.section }} {{ c.name }}</p>
+            <p class="text"><app-rich-text [text]="c.front" /></p>
+            <p class="muted small">{{ tc.tap }}</p>
+          </div>
+          <div class="card face back" [attr.inert]="flipped() ? null : ''">
+            <p class="muted"><app-rich-text [text]="c.front" /></p>
+            <p class="text" aria-live="polite"><app-rich-text [text]="c.back" /></p>
+          </div>
+        </div>
+      }
+
+      <div class="row center rates">
+        @if (flipped()) {
+          @for (r of ratings(); track r.value) {
+            <button type="button" class="btn rate {{ r.value }}" (click)="rate(r.value)">
+              <span>{{ r.label }} <kbd>{{ r.key }}</kbd></span>
+              <span class="muted small">{{ r.when }}</span>
+            </button>
+          }
+        } @else {
+          <button type="button" class="btn primary" (click)="flip()">{{ tc.turn }} <kbd>Space</kbd></button>
+        }
+      </div>
+      <div class="row center">
+        <button type="button" class="btn" [disabled]="pos() === 0" (click)="step(-1)">← {{ tx.keys.prevCard }}</button>
+        <button type="button" class="btn" (click)="shuffle()">{{ tx.keys.shuffle }} <kbd>S</kbd></button>
+        <button type="button" class="btn" (click)="step(1)">{{ tx.keys.nextCard }} →</button>
+      </div>
+      <p class="muted small hints">{{ tx.keys.cardHint }}</p>
+    } @else {
+      <section class="card end">
+        @if (queue().length) {
+          <h2>{{ ts.deckDone }}</h2>
+          <p class="muted">{{ tc.doneHint }}</p>
+        } @else {
+          <h2>{{ tc.nothingDue }}</h2>
+          <p class="muted">{{ tc.nothingDueHint }}</p>
+        }
+        <div class="row center">
+          @if (queue().length) {
+            <button type="button" class="btn" (click)="restart()">{{ ts.restart }}</button>
+          }
+          @if (section(); as x) {
+            <a class="btn" routerLink="/study" [queryParams]="{ s: x.id }">{{ tx.notes.study }}</a>
+          }
+          @if (nextDeck(); as id) {
+            <a class="btn primary" routerLink="/cards" [queryParams]="{ s: id }">{{ tc.nextDeck }}: {{ id }} →</a>
+          } @else {
+            <a class="btn primary" routerLink="/cards">{{ tc.decks }}</a>
+          }
+        </div>
+      </section>
+    }
+
+    @if (section(); as x) {
+      <p class="full-hide"><a routerLink="/notes" [queryParams]="{ s: x.id }">📖 {{ tc.notes }}</a></p>
+    }
+  </div>
+}

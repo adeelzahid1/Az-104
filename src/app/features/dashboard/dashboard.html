@@ -58,6 +58,11 @@
     <p class="big">{{ studyDue() }}</p>
     <p class="muted small">{{ td.reviewDue }}</p>
   </a>
+  <a class="card stat link-card" routerLink="/cards" [queryParams]="cardsDue() ? { s: 'due' } : null">
+    <p class="muted">{{ tx.cards.dueStat }}</p>
+    <p class="big">{{ cardsDue() }}</p>
+    <p class="muted small">{{ tx.cards.open }}</p>
+  </a>
   <a class="card stat link-card" routerLink="/study" [queryParams]="{ s: 'all', f: 'bookmarked' }">
     <p class="muted">{{ td.studyBookmarked }}</p>
     <p class="big">{{ studyBookmarked() }}</p>

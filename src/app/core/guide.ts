@@ -5,6 +5,7 @@ const SEEN_KEY = 'az104-guide-seen';
 /** The guide opens at the topic of the page it is opened from. */
 const TOPIC_OF_PATH: Record<string, string> = {
   notes: 'notes',
+  cards: 'cards',
   study: 'study',
   practice: 'practice',
   quiz: 'practice',

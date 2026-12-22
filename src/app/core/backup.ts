@@ -1,4 +1,5 @@
 import { Injectable, inject } from '@angular/core';
+import { CardProgress } from './card-progress';
 import { LabProgress } from './lab-progress';
 import { MockHistory } from './mock-history';
 import { Plan } from './plan';
@@ -17,6 +18,7 @@ export interface Backup {
   plan?: unknown;
   mocks?: unknown;
   labs?: unknown;
+  cards?: unknown;
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
@@ -42,6 +44,7 @@ export class BackupService {
   private readonly plan = inject(Plan);
   private readonly mocks = inject(MockHistory);
   private readonly labs = inject(LabProgress);
+  private readonly cards = inject(CardProgress);
 
   create(now = new Date()): Backup {
     return {
@@ -53,6 +56,7 @@ export class BackupService {
       plan: this.plan.snapshot(),
       mocks: this.mocks.results(),
       labs: this.labs.snapshot(),
+      cards: this.cards.snapshot(),
     };
   }
 
@@ -62,6 +66,7 @@ export class BackupService {
     this.study.restore(backup.study);
     if (backup.mocks) this.mocks.replace(backup.mocks);
     if (backup.labs) this.labs.restore(backup.labs);
+    if (backup.cards) this.cards.restore(backup.cards);
     if (backup.plan) this.plan.restore(backup.plan);
   }
 }

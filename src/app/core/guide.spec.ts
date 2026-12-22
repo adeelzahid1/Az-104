@@ -7,6 +7,7 @@ describe('guide', () => {
     expect(topicOf('/notes?s=1.3')).toBe('notes');
     expect(topicOf('/study?s=1.3')).toBe('study');
     expect(topicOf('/study?s=1.3&m=cards')).toBe('cards');
+    expect(topicOf('/cards?s=1.3')).toBe('cards');
     expect(topicOf('/')).toBe('start');
   });
 

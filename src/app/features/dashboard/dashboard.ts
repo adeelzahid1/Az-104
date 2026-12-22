@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DOMAINS } from '../../data/schema';
+import { CardProgress } from '../../core/card-progress';
 import { Progress } from '../../core/progress';
 import { QuestionBank } from '../../core/question-bank';
 import { StudyProgress } from '../../core/study-progress';
@@ -38,6 +39,8 @@ export class Dashboard {
   protected readonly studyUnderstood = computed(() => this.study.understoodIds().size);
   protected readonly studyBookmarked = computed(() => this.study.bookmarkedIds().size);
   protected readonly studyDue = computed(() => this.study.dueCount(Date.now()));
+  private readonly quickCards = inject(CardProgress);
+  protected readonly cardsDue = computed(() => this.quickCards.dueIds(Date.now()).length);
   protected readonly overall = this.progress.overall;
   protected readonly mistakeCount = computed(() => this.progress.mistakeIds().length);
   protected readonly totalQuestions = computed(() =>

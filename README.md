@@ -13,6 +13,7 @@ explanation and a Microsoft Learn link.
 - **Practice** — filter by domain, difficulty and question type; each answer is checked immediately
   with an explanation.
 - **Plan** — exam date, daily tasks, readiness estimate, mock history and the official skills checklist.
+- **Cards** — 300 quick cards with one fact each, a deck for every section, with spaced repetition.
 - **Notes** — detailed notes for all 29 sections in English and Roman Urdu, with diagrams, examples, portal paths, traps,
   self-check questions, search and print.
 - **Guide** — a popup (`H`) explains how to study, take mock exams and the real exam.

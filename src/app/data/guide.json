@@ -57,11 +57,12 @@
     "params": { "s": "all", "f": "due", "m": "cards" },
     "lead": ["Short daily revision. The app decides when a card comes back.", "Rozana ki choti revision. Card kab wapas aaye, app tay karti hai."],
     "steps": [
-      ["In Study choose *Flashcards*. Press `F` for full screen.", "Study mein *Flashcards* chunein. Full screen ke liye `F`."],
+      ["Two kinds: the page **Cards** has short facts from the notes, one deck per section. **Study** has whole exam questions as flashcards.", "Do qismein: **Cards** page mein notes ki choti baatein, har section ka deck. **Study** mein poore exam sawal flashcards ki shakal mein."],
+      ["Do the deck of a section right after its notes, the flashcards in Study some days later. Press `F` for full screen.", "Section ka deck notes ke foran baad karein, Study ke flashcards chand din baad. Full screen ke liye `F`."],
       ["Say the answer, then press `Space`.", "Jawab bolein, phir `Space` dabayen."],
       ["Rate honestly: `1` **Again** didn't know, `2` **Hard** knew with effort, `3` **Good** knew at once.", "Imandari se rating dein: `1` **Again** nahi aata tha, `2` **Hard** mushkil se aaya, `3` **Good** foran aaya."],
       ["*Again* comes back in this round. *Hard* and *Good* come back after days, and the gap grows each time.", "*Again* isi round mein wapas aata hai. *Hard* aur *Good* kuch din baad, aur waqfa har dafa barhta hai."],
-      ["Every day: the filter *Due for review*, until it's empty.", "Rozana: filter *Review ke liye due*, jab tak khaali na ho jaye."],
+      ["Every day: *Due now* in Cards and the filter *Due for review* in Study, until both are empty.", "Rozana: Cards mein *Abhi due* aur Study mein filter *Review ke liye due*, jab tak dono khaali na ho jayen."],
       ["`←` `→` move between cards without rating, `S` shuffles. On a phone, swipe.", "`←` `→` rating ke baghair card badalte hain, `S` shuffle. Phone par swipe karein."]
     ],
     "tip": ["An honest *Again* helps more than a kind *Good*.", "Imandar *Again*, narm *Good* se zyada faida deta hai."]

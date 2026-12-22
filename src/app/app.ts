@@ -51,6 +51,7 @@ export class App {
     { path: '/', key: 'dashboard', exact: true, keys: 'g d' },
     { path: '/plan', key: 'plan', exact: false, keys: 'g p' },
     { path: '/notes', key: 'notes', exact: false, keys: 'g n' },
+    { path: '/cards', key: 'cards', exact: false, keys: 'g k' },
     { path: '/study', key: 'study', exact: false, keys: 'g s' },
     { path: '/labs', key: 'labs', exact: false, keys: 'g l' },
     { path: '/cheat-sheet', key: 'cheat', exact: false, keys: 'g c' },
