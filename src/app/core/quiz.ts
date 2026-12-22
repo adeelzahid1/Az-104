@@ -28,6 +28,8 @@ export interface Session {
   part: number;
   /** Marked for review. */
   flagged: boolean[];
+  /** Answered by the learner. Ordering questions start filled in, so their answer alone says nothing. */
+  touched: boolean[];
   /** Milliseconds spent on each question so far. */
   times: number[];
   /** When the current question was opened. */
@@ -67,6 +69,11 @@ export const PASS_MARK = 700;
 function withTime(s: Session, now = Date.now()): Session {
   const spent = Math.max(0, now - s.enteredAt);
   return { ...s, enteredAt: now, times: s.times.map((t, i) => (i === s.current ? t + spent : t)) };
+}
+
+/** For every question whether it has a complete answer from the learner. */
+export function answeredList(s: Session): boolean[] {
+  return s.questions.map((q, i) => isAnswered(q, s.answers[i]) && (q.type !== 'order' || s.touched[i]));
 }
 
 @Injectable({ providedIn: 'root' })
@@ -155,6 +162,7 @@ export class QuizService {
           : [{ kind: 'main', start: 0, end: questions.length }],
       part: 0,
       flagged: questions.map(() => false),
+      touched: questions.map(() => false),
       times: questions.map(() => 0),
       enteredAt: now,
       startedAt: now,
@@ -172,7 +180,11 @@ export class QuizService {
     this.patch((s) =>
       s.checked[s.current]
         ? s
-        : { ...s, answers: s.answers.map((a, i) => (i === s.current ? value : a)) },
+        : {
+            ...s,
+            answers: s.answers.map((a, i) => (i === s.current ? value : a)),
+            touched: s.touched.map((t, i) => t || i === s.current),
+          },
     );
   }
 
@@ -208,7 +220,7 @@ export class QuizService {
     if (!s || s.finishedAt !== null || s.checked[s.current]) return;
     const q = s.questions[s.current];
     const a = s.answers[s.current];
-    if (!isAnswered(q, a)) return;
+    if (!answeredList(s)[s.current]) return;
     this.progress.record([{ q, correct: isCorrect(q, a) }]);
     this.patch((cur) => ({
       ...cur,
@@ -219,16 +231,16 @@ export class QuizService {
   finish(): void {
     const s = this.state();
     if (!s || s.finishedAt !== null) return;
+    const answered = answeredList(s);
     const unrecorded = s.questions
       .map((q, i) => ({ q, a: s.answers[i], i }))
-      .filter((x) => !s.checked[x.i] && (s.config.mode === 'exam' || isAnswered(x.q, x.a)));
+      .filter((x) => !s.checked[x.i] && (s.config.mode === 'exam' || answered[x.i]));
     this.progress.record(unrecorded.map((x) => ({ q: x.q, correct: isCorrect(x.q, x.a) })));
     // When the time ran out while the page was closed, the exam ended at the deadline.
     const finishedAt = Math.min(Date.now(), s.deadline ?? Infinity);
     this.patch((cur) => ({ ...withTime(cur, finishedAt), finishedAt }));
-    const answered = s.questions.filter((q, i) => isAnswered(q, s.answers[i])).length;
     // An exam that was mostly skipped says nothing about the learner.
-    if (s.config.mode === 'exam' && answered * 2 >= s.questions.length) {
+    if (s.config.mode === 'exam' && answered.filter(Boolean).length * 2 >= s.questions.length) {
       const r = this.result();
       if (r) {
         this.mocks.add({ t: finishedAt, total: r.total, correct: r.correct, score: r.points / r.maxPoints });

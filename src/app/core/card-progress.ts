@@ -1,5 +1,5 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { CardState, Rating, isDue, schedule } from './srs';
+import { AGAIN_DELAY, CardState, DAY, Rating, isDue, schedule } from './srs';
 
 /** Schedule of every quick card that was rated, by card id. */
 type CardsState = Record<string, CardState>;
@@ -43,6 +43,12 @@ export class CardProgress {
 
   dueIds(now: number): string[] {
     return Object.keys(this.state()).filter((id) => isDue(this.state()[id], now));
+  }
+
+  /** When the card was last rated, or 0 when it never was. */
+  ratedAt(id: string): number {
+    const c = this.state()[id];
+    return c ? c.due - (c.ivl === 0 ? AGAIN_DELAY : c.ivl * DAY) : 0;
   }
 
   rate(id: string, rating: Rating, now = Date.now()): void {

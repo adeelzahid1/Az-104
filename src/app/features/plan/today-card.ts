@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, afterNextRender, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Plan, TaskProgress } from '../../core/plan';
+import { PRACTICE_ASSESSMENT } from '../../core/plan-logic';
 import { SECTIONS } from '../../core/sections';
 import { Language } from '../../i18n/language';
 
@@ -24,6 +25,9 @@ import { Language } from '../../i18n/language';
         <p class="muted"><span class="spinner" aria-hidden="true"></span> {{ tp.loading }}</p>
       } @else {
         <p class="muted">{{ tp.phases[plan.phase()] }}</p>
+        @if (plan.phase() === 'learn' || plan.phase() === 'review') {
+          <p class="muted">{{ tp.started(plan.sectionsStarted(), plan.sectionsTotal) }}</p>
+        }
         <ul>
           @for (x of rows(); track $index) {
             <li [class.done]="x.complete">
@@ -31,6 +35,11 @@ import { Language } from '../../i18n/language';
               <a [routerLink]="x.path" [queryParams]="x.params">{{ x.label }}</a>
               @if (x.target > 0) {
                 <span class="muted">{{ x.done }}/{{ x.target }}</span>
+              }
+              @if (x.notes) {
+                <a class="notes" routerLink="/notes" [queryParams]="{ s: x.notes }" [attr.aria-label]="t().nav.notes + ' ' + x.notes">
+                  {{ t().nav.notes }}
+                </a>
               }
               @if (x.complete) {
                 <span class="sr-only">{{ tp.done }}</span>
@@ -40,6 +49,11 @@ import { Language } from '../../i18n/language';
         </ul>
         @if (allDone()) {
           <p>{{ tp.allDone }}</p>
+        }
+        @if (plan.phase() === 'review') {
+          <p>
+            <a [href]="practiceAssessment" target="_blank" rel="noopener">{{ tp.officialOpen }}</a>
+          </p>
         }
       }
       <ng-content />
@@ -69,7 +83,10 @@ import { Language } from '../../i18n/language';
       gap: 8px;
       align-items: baseline;
     }
-    li.done a {
+    .notes {
+      font-size: 0.85rem;
+    }
+    li.done a:not(.notes) {
       text-decoration: line-through;
       color: var(--muted);
     }
@@ -84,6 +101,7 @@ export class TodayCard {
   private readonly language = inject(Language);
   protected readonly t = this.language.t;
   protected readonly failed = signal(false);
+  protected readonly practiceAssessment = PRACTICE_ASSESSMENT;
 
   protected readonly rows = computed(() => this.plan.tasks().map((x) => this.row(x)));
   protected readonly allDone = computed(() => {
@@ -99,18 +117,25 @@ export class TodayCard {
 
   private row({ task, done, target }: TaskProgress) {
     const tp = this.t().plan;
-    const base = { done, target, complete: target > 0 && done >= target };
+    const base = { done, target, complete: target > 0 && done >= target, notes: '' };
     switch (task.kind) {
-      case 'section': {
-        const s = SECTIONS.find((x) => x.id === task.section);
-        const name = s ? `${s.id} ${this.language.isRoman() ? s.ro : s.en}` : task.section;
+      case 'section':
         return {
           ...base,
-          label: tp.taskSection(task.target, name),
+          label: tp.taskSection(task.target, this.nameOf(task.section)),
           path: '/practice',
-          params: { domain: s?.domain, section: task.section, count: task.target },
+          params: { domain: Number(task.section.charAt(0)), section: task.section, count: task.target },
+          notes: task.section,
         };
-      }
+      case 'quick':
+        return { ...base, label: tp.taskQuick(task.target), path: '/cards', params: { s: 'due' } };
+      case 'deck':
+        return {
+          ...base,
+          label: tp.taskDeck(task.ids.length, this.nameOf(task.section)),
+          path: '/cards',
+          params: { s: task.section },
+        };
       case 'cards':
         return { ...base, label: tp.taskCards(task.target), path: '/study', params: { s: 'all', f: 'due', m: 'cards' } };
       case 'mistakes':
@@ -120,5 +145,10 @@ export class TodayCard {
       case 'cheat':
         return { ...base, label: tp.taskCheat, path: '/cheat-sheet', params: {} };
     }
+  }
+
+  private nameOf(section: string): string {
+    const s = SECTIONS.find((x) => x.id === section);
+    return s ? `${s.id} ${this.language.isRoman() ? s.ro : s.en}` : section;
   }
 }

@@ -1,9 +1,11 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { DOMAINS } from '../data/schema';
+import { CardProgress } from './card-progress';
 import { MockHistory } from './mock-history';
 import { Minutes, Task, buildTasks, dayKey, dayStart, daysBetween, phaseOf } from './plan-logic';
 import { Progress } from './progress';
 import { QuestionBank } from './question-bank';
+import { loadQuickCards } from './quick-cards';
 import { domainOf } from './quiz-logic';
 import { Evidence, addEvidence, readiness } from './readiness';
 import { SECTIONS, sectionOf } from './sections';
@@ -24,6 +26,7 @@ interface Today {
 }
 
 interface PlanState {
+  version: typeof VERSION;
   exam: string;
   minutes: Minutes;
   skills: Record<string, SkillMarks>;
@@ -38,7 +41,12 @@ export interface TaskProgress {
 }
 
 const STORAGE_KEY = 'az104-plan-v1';
-const DEFAULT_EXAM = '2027-01-11';
+const DEFAULT_EXAM = '2027-03-03';
+/** The default before the exam was moved. Plans saved without a version still have it. */
+const OLD_DEFAULT_EXAM = '2027-01-11';
+const VERSION = 2;
+/** Answers from which a section counts as started: the smallest set the plan gives. */
+const STARTED_ANSWERS = 5;
 /** Answers a section needs, and the share that must be right, for the automatic mark. */
 const SECTION_ANSWERS = 10;
 const SECTION_SHARE = 0.8;
@@ -49,6 +57,7 @@ const isDay = (v: unknown): v is string =>
 
 function clean(value: unknown): PlanState {
   const v = (value ?? {}) as Partial<PlanState>;
+  const moved = v.version !== VERSION && v.exam === OLD_DEFAULT_EXAM;
   const skills: Record<string, SkillMarks> = {};
   for (const [name, m] of Object.entries(v.skills ?? {})) {
     const marks: SkillMarks = {};
@@ -59,7 +68,8 @@ function clean(value: unknown): PlanState {
   }
   const t = v.today;
   return {
-    exam: isDay(v.exam) ? v.exam : DEFAULT_EXAM,
+    version: VERSION,
+    exam: isDay(v.exam) && !moved ? v.exam : DEFAULT_EXAM,
     minutes: MINUTES.find((m) => m === v.minutes) ?? 60,
     skills,
     today: t && isDay(t.key) && Array.isArray(t.tasks) ? t : null,
@@ -81,10 +91,13 @@ export class Plan {
   private readonly progress = inject(Progress);
   private readonly study = inject(StudyProgress);
   private readonly mocks = inject(MockHistory);
+  private readonly cards = inject(CardProgress);
   private readonly bank = inject(QuestionBank);
   private readonly state = signal(readStorage());
   private readonly now = signal(Date.now());
   private readonly sizes = signal<ReadonlyMap<string, number> | null>(null);
+  /** Quick card ids of every section. */
+  private decks: ReadonlyMap<string, string[]> = new Map();
 
   readonly exam = computed(() => this.state().exam);
   readonly minutes = computed(() => this.state().minutes);
@@ -121,6 +134,11 @@ export class Plan {
       ),
   );
 
+  readonly sectionsTotal = SECTIONS.length;
+  readonly sectionsStarted = computed(
+    () => [...this.evidence().sections.values()].filter((e) => e.n >= STARTED_ANSWERS).length,
+  );
+
   /** Today's tasks with what has been done of each. */
   readonly tasks = computed<TaskProgress[]>(() => {
     const today = this.state().today;
@@ -136,6 +154,12 @@ export class Plan {
         }
         case 'cards':
           return { task, target: task.target, done: Math.min(this.study.ratedSince(start), task.target) };
+        case 'quick':
+        case 'deck': {
+          const target = task.kind === 'quick' ? task.target : task.ids.length;
+          const done = task.ids.filter((id) => this.cards.ratedAt(id) >= start).length;
+          return { task, target, done: Math.min(done, target) };
+        }
         case 'mistakes': {
           // Any question that was wrong before and answered right today counts.
           const done = Object.values(this.progress.stats()).filter(
@@ -157,8 +181,10 @@ export class Plan {
   async load(): Promise<void> {
     this.now.set(Date.now());
     if (!this.sizes()) {
+      const [questions, decks] = await Promise.all([this.bank.domains(DOMAINS.map((d) => d.id)), loadQuickCards()]);
+      this.decks = new Map(Object.entries(decks).map(([id, cards]) => [id, cards.map((c) => c.id)]));
       const sizes = new Map<string, number>();
-      for (const q of await this.bank.domains(DOMAINS.map((d) => d.id))) {
+      for (const q of questions) {
         const id = sectionOf(domainOf(q), q.sub);
         sizes.set(id, (sizes.get(id) ?? 0) + 1);
       }
@@ -221,8 +247,8 @@ export class Plan {
   }
 
   snapshot(): Record<string, unknown> {
-    const { exam, minutes, skills } = this.state();
-    return { exam, minutes, skills };
+    const { version, exam, minutes, skills } = this.state();
+    return { version, exam, minutes, skills };
   }
 
   /** Replaces exam date, minutes and checklist. Values that aren't valid are left out. */
@@ -249,8 +275,10 @@ export class Plan {
         weight: (weightOf.get(s.domain) ?? 0) / (perDomain.get(s.domain) ?? 1),
         size: sizes.get(s.id) ?? 0,
         evidence: this.evidence().sections.get(s.id),
+        newCards: (this.decks.get(s.id) ?? []).filter((id) => !this.cards.card(id)),
       })),
       due: this.study.dueCount(this.now()),
+      quickIds: this.cards.dueIds(this.now()),
       mistakeIds: this.progress.mistakeIds(),
       lastMockDays: last ? daysBetween(dayKey(last.t), key) : null,
     });

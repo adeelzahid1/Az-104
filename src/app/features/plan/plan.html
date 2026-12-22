@@ -67,6 +67,12 @@
 </section>
 
 <section class="card">
+  <h2>{{ tp.officialTitle }}</h2>
+  <p>{{ tp.officialText }}</p>
+  <a class="btn" [href]="practiceAssessment" target="_blank" rel="noopener">{{ tp.officialOpen }}</a>
+</section>
+
+<section class="card">
   <h2>{{ tp.checklistTitle }}</h2>
   <p class="muted">{{ tp.checklistLead(skillsDone(), skillsTotal()) }}</p>
   @for (d of checklist(); track d.id) {

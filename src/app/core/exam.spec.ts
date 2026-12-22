@@ -4,7 +4,7 @@ import { Question } from '../data/schema';
 import { earnedPoints, examParts, maxPoints } from './exam';
 import { MockHistory } from './mock-history';
 import { QuestionBank } from './question-bank';
-import { QuizService } from './quiz';
+import { QuizService, answeredList } from './quiz';
 import { QuizConfig, pickQuestions } from './quiz-logic';
 
 const KEYS = ['az104-session-v1', 'az104-progress-v1', 'az104-mocks-v1'];
@@ -159,7 +159,7 @@ describe('exam session', () => {
 
   it('opens a session saved by an older version', () => {
     const saved = JSON.parse(localStorage.getItem('az104-session-v1')!);
-    for (const key of ['parts', 'part', 'flagged', 'times', 'enteredAt']) delete saved.session[key];
+    for (const key of ['parts', 'part', 'flagged', 'touched', 'times', 'enteredAt']) delete saved.session[key];
     localStorage.setItem('az104-session-v1', JSON.stringify(saved));
     create();
     expect(quiz.session()!.parts).toEqual([{ kind: 'main', start: 0, end: 30 }]);
@@ -167,6 +167,34 @@ describe('exam session', () => {
     expect(current()).toBe(29);
     quiz.finish();
     expect(quiz.result()!.items.length).toBe(30);
+  });
+
+  it('counts an ordering question as answered only after a step was moved', () => {
+    const order = mcq('D1-090', { type: 'order', opts: undefined, items: ['a', 'b', 'c'], ans: [2, 0, 1] });
+    const saved = JSON.parse(localStorage.getItem('az104-session-v1')!);
+    saved.session.questions[0] = order;
+    saved.session.answers[0] = [0, 1, 2];
+    localStorage.setItem('az104-session-v1', JSON.stringify(saved));
+    create();
+    expect(answeredList(quiz.session()!)[0]).toBeFalse();
+    quiz.answer([2, 0, 1]);
+    expect(answeredList(quiz.session()!)[0]).toBeTrue();
+    create();
+    expect(answeredList(quiz.session()!)[0]).toBeTrue();
+  });
+
+  it('does not record an ordering question in practice that was not touched', () => {
+    const order = mcq('D1-090', { type: 'order', opts: undefined, items: ['a', 'b', 'c'], ans: [2, 0, 1] });
+    const saved = JSON.parse(localStorage.getItem('az104-session-v1')!);
+    saved.session.config.mode = 'practice';
+    saved.session.questions[0] = order;
+    saved.session.answers[0] = [0, 1, 2];
+    localStorage.setItem('az104-session-v1', JSON.stringify(saved));
+    create();
+    quiz.check();
+    expect(quiz.session()!.checked[0]).toBeFalse();
+    quiz.finish();
+    expect(localStorage.getItem('az104-progress-v1')).not.toContain('D1-090');
   });
 
   it('measures the time spent on each question', () => {

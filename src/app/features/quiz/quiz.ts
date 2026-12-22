@@ -13,8 +13,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { QuizService } from '../../core/quiz';
-import { Answer, domainOf, isAnswered } from '../../core/quiz-logic';
+import { QuizService, answeredList } from '../../core/quiz';
+import { Answer, domainOf } from '../../core/quiz-logic';
 import { registerShortcuts } from '../../core/shortcuts';
 import { CasePanel } from '../../shared/case-panel';
 import { FullScreenButton } from '../../shared/full-screen-button';
@@ -51,14 +51,11 @@ export class Quiz {
     const s = this.session();
     return s ? s.checked[s.current] : false;
   });
-  protected readonly canCheck = computed(() => {
-    const q = this.question();
-    return !!q && isAnswered(q, this.currentAnswer());
-  });
   protected readonly answered = computed(() => {
     const s = this.session();
-    return s ? s.questions.map((q, i) => isAnswered(q, s.answers[i])) : [];
+    return s ? answeredList(s) : [];
   });
+  protected readonly canCheck = computed(() => !!this.answered()[this.index()]);
   protected readonly answeredCount = computed(() => this.answered().filter(Boolean).length);
   protected readonly caseStudy = computed(() => {
     const id = this.question()?.caseId;
@@ -100,7 +97,7 @@ export class Quiz {
     const p = this.part();
     if (!s || !p) return [];
     return s.questions
-      .map((q, index) => ({ index, answered: isAnswered(q, s.answers[index]), flagged: s.flagged[index] }))
+      .map((_, index) => ({ index, answered: this.answered()[index], flagged: s.flagged[index] }))
       .slice(p.start, p.end);
   });
 
@@ -178,8 +175,6 @@ export class Quiz {
     });
   }
 
-  private readonly touched = linkedSignal({ source: this.index, computation: () => false });
-
   private active(): boolean {
     return this.session()?.finishedAt === null;
   }
@@ -188,14 +183,12 @@ export class Quiz {
   private enter(): void {
     if (this.isExam()) this.next();
     else if (!this.checked()) {
-      // Ordering questions start filled in: Enter must not check an order nobody touched.
-      if (this.canCheck() && (this.question()?.type !== 'order' || this.touched())) this.check();
+      if (this.canCheck()) this.check();
     } else if (this.index() < this.total() - 1) this.goTo(this.index() + 1);
     else this.finish();
   }
 
   protected onAnswer(value: Answer): void {
-    this.touched.set(true);
     this.quiz.answer(value);
   }
 

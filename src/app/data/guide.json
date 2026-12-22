@@ -7,7 +7,7 @@
     "lead": ["The order that works: **understand, practise, repeat, test.**", "Kaamyab tarteeb: **samjhein, practice karein, dohrayen, test dein.**"],
     "steps": [
       ["**Plan**: set your exam date and the minutes you have each day. The page then gives you today's work.", "**Plan**: exam ki date aur rozana ke minute set karein. Phir page aaj ka kaam khud batata hai."],
-      ["**Notes**: read one section until you could explain it to a friend.", "**Notes**: ek section parhein, itna ke kisi dost ko samjha sakein."],
+      ["**Notes**: read one section until you could explain it to a friend, then do its deck in **Cards**.", "**Notes**: ek section parhein, itna ke kisi dost ko samjha sakein, phir **Cards** mein usi ka deck karein."],
       ["**Study**: answer the questions of the same section.", "**Study**: usi section ke sawal karein."],
       ["**Labs**: do the lab of the section, if it has one. What you've clicked yourself stays in your head.", "**Labs**: section ki lab ho to karein. Jo khud kiya ho woh yaad rehta hai."],
       ["**Practice**: 10 to 20 mixed questions, and read every explanation, also when you were right.", "**Practice**: 10 se 20 mile jule sawal, aur har explanation parhein, jawab sahi ho tab bhi."],
@@ -95,7 +95,8 @@
       ["About **2 minutes** per question. Halfway through the time you should be past half of the questions.", "Har sawal par taqreeban **2 minute**. Aadha waqt guzre to aadhe se zyada sawal ho chuke hon."],
       ["On the review screen open the marked and unanswered questions. **Never leave one empty.**", "Review screen par marked aur khaali sawal kholein. **Koi sawal khaali na chhorein.**"],
       ["In problem-solution sets you can't go back, and parts close when you leave them.", "Problem-solution sets mein wapas nahi ja sakte, aur part chhorne par band ho jata hai."],
-      ["Afterwards read **every wrong answer**, then practise the weakest domain the same day.", "Baad mein **har ghalat jawab** parhein, phir usi din sab se kamzor domain ki practice."]
+      ["Afterwards read **every wrong answer**, then practise the weakest domain the same day.", "Baad mein **har ghalat jawab** parhein, phir usi din sab se kamzor domain ki practice."],
+      ["About three weeks before the exam also take **Microsoft's practice assessment**: free, with a Microsoft account. The link is on the Plan page.", "Exam se taqreeban teen hafte pehle **Microsoft ka practice assessment** bhi dein: free, Microsoft account ke sath. Link Plan page par hai."]
     ],
     "tip": ["Ready for the exam: two or three mocks in a row above **800**, and no domain below 70%.", "Exam ke liye tayyar: lagatar do teen mocks **800** se upar, aur koi domain 70% se kam nahi."]
   },

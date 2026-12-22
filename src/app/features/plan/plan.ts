@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { MockHistory } from '../../core/mock-history';
 import { Plan as PlanService, SkillMarks } from '../../core/plan';
-import { Minutes, dayKey } from '../../core/plan-logic';
+import { Minutes, PRACTICE_ASSESSMENT, dayKey } from '../../core/plan-logic';
 import { MIN_MOCK, mockShare } from '../../core/readiness';
 import { SECTIONS } from '../../core/sections';
 import labsJson from '../../data/labs.json';
@@ -33,6 +33,7 @@ export class Plan {
   protected readonly minutesOptions: Minutes[] = [30, 60, 90];
   protected readonly marks: (keyof SkillMarks)[] = ['read', 'understood', 'lab'];
   protected readonly minMock = MIN_MOCK;
+  protected readonly practiceAssessment = PRACTICE_ASSESSMENT;
 
   protected readonly band = computed(() => {
     const value = this.plan.readiness().overall;

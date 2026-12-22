@@ -12,7 +12,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { Busy } from '../../core/busy';
 import { CardProgress } from '../../core/card-progress';
-import { withRetry } from '../../core/retry';
+import { QuickCard, loadQuickCards } from '../../core/quick-cards';
 import { SECTIONS } from '../../core/sections';
 import { registerShortcuts } from '../../core/shortcuts';
 import { Rating, nextInterval } from '../../core/srs';
@@ -22,13 +22,6 @@ import { FullScreenButton } from '../../shared/full-screen-button';
 import { LoadError } from '../../shared/load-error';
 import { Loader } from '../../shared/loader';
 import { RichText } from '../../shared/rich-text';
-
-/** One fact: front and back in [English, Roman Urdu]. */
-interface QuickCard {
-  id: string;
-  f: [string, string];
-  b: [string, string];
-}
 
 /** Decks that aren't a section. */
 const MIXED = 'all';
@@ -169,10 +162,10 @@ export class Cards {
       },
     );
     afterNextRender(async () => {
-      const download = withRetry(() => import('../../data/cards.json'));
+      const download = loadQuickCards();
       this.busy.track(download);
       try {
-        this.bySection.set((await download).default as unknown as Record<string, QuickCard[]>);
+        this.bySection.set(await download);
       } catch {
         this.failed.set(true);
       }

@@ -2,6 +2,7 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Question } from '../data/schema';
 import { BackupService, parseBackup } from './backup';
+import { CardProgress } from './card-progress';
 import { MockHistory } from './mock-history';
 import { Plan } from './plan';
 import { PlanInput, SectionState, buildTasks, dayKey, dayStart, daysBetween, phaseOf, priority } from './plan-logic';
@@ -11,7 +12,7 @@ import { QuizConfig, pickQuestions } from './quiz-logic';
 import { estimate, questionScore, readiness } from './readiness';
 import { StudyProgress } from './study-progress';
 
-const KEYS = ['az104-session-v1', 'az104-progress-v1', 'az104-study-v1', 'az104-plan-v1', 'az104-mocks-v1'];
+const KEYS = ['az104-session-v1', 'az104-progress-v1', 'az104-study-v1', 'az104-plan-v1', 'az104-mocks-v1', 'az104-cards-v1'];
 
 const domains = [
   { id: 1, weight: 0.6 },
@@ -23,6 +24,7 @@ const section = (id: string, weight: number, n = 0, sum = 0): SectionState => ({
   weight,
   size: 40,
   evidence: n ? { n, sum } : undefined,
+  newCards: [],
 });
 
 const input = (over: Partial<PlanInput> = {}): PlanInput => ({
@@ -30,6 +32,7 @@ const input = (over: Partial<PlanInput> = {}): PlanInput => ({
   minutes: 60,
   sections: [section('1.1', 0.05), section('1.2', 0.03), section('1.3', 0.04)],
   due: 0,
+  quickIds: [],
   mistakeIds: [],
   lastMockDays: 1,
   ...over,
@@ -114,8 +117,12 @@ describe('plan rules', () => {
   it('keeps within the time available', () => {
     for (const minutes of [30, 60, 90] as const) {
       const mistakeIds = Array.from({ length: 50 }, (_, i) => `D1-${String(i).padStart(3, '0')}`);
-      const spent = buildTasks(input({ minutes, due: 100, mistakeIds })).reduce((sum, t) => {
+      const quickIds = Array.from({ length: 80 }, (_, i) => `C1.1-${i}`);
+      const sections = [{ ...section('1.1', 0.05), newCards: quickIds.slice(0, 14) }, section('2.1', 0.04), section('3.1', 0.04)];
+      const spent = buildTasks(input({ minutes, due: 100, quickIds, mistakeIds, sections })).reduce((sum, t) => {
         if (t.kind === 'cards') return sum + t.target * 0.5;
+        if (t.kind === 'quick') return sum + t.target * 0.25;
+        if (t.kind === 'deck') return sum + t.ids.length * 0.25;
         if (t.kind === 'mistakes') return sum + t.ids.length * 1.5;
         return t.kind === 'section' ? sum + t.target * 2 : sum;
       }, 0);
@@ -123,9 +130,19 @@ describe('plan rules', () => {
     }
   });
 
-  it('starts nothing new in the last two weeks, and only revises at the very end', () => {
+  it('adds the quick cards that are due, and the new ones of a section of the day', () => {
+    const sections = [section('1.1', 0.05), { ...section('2.1', 0.04), newCards: ['C2.1-01', 'C2.1-02'] }];
+    expect(buildTasks(input({ sections, quickIds: ['C1.2-01'] }))).toEqual([
+      { kind: 'quick', ids: ['C1.2-01'], target: 1 },
+      { kind: 'deck', section: '2.1', ids: ['C2.1-01', 'C2.1-02'] },
+      { kind: 'section', section: '1.1', target: 10 },
+      { kind: 'section', section: '2.1', target: 10 },
+    ]);
+  });
+
+  it('still brings up sections without answers in the last two weeks, and only revises at the very end', () => {
     const sections = [section('1.1', 0.05), section('1.2', 0.03, 5, 2)];
-    expect(buildTasks(input({ daysLeft: 10, sections }))).toEqual([{ kind: 'section', section: '1.2', target: 20 }]);
+    expect(buildTasks(input({ daysLeft: 10, sections }))).toEqual([{ kind: 'section', section: '1.1', target: 20 }]);
     expect(buildTasks(input({ daysLeft: 1, due: 4 }))).toEqual([{ kind: 'cards', target: 4 }, { kind: 'cheat' }]);
     expect(buildTasks(input({ daysLeft: 0 }))).toEqual([{ kind: 'cheat' }]);
     expect(buildTasks(input({ daysLeft: -1 }))).toEqual([]);
@@ -185,8 +202,7 @@ describe('Plan service', () => {
     expect(plan.tasks()[0].done).toBe(1);
 
     plan.renew();
-    const [first] = plan.tasks();
-    expect(first.task.kind).toBe('section');
+    expect(plan.tasks().map((x) => x.task.kind)).toEqual(['deck', 'section', 'section']);
   });
 
   it('counts answers, flashcards and cleared mistakes of today', async () => {
@@ -205,6 +221,66 @@ describe('Plan service', () => {
     progress.record([{ q: question('D1-001', 'RBAC'), correct: true }]);
     expect(kinds()['cards']).toBe(1);
     expect(kinds()['mistakes']).toBe(1);
+  });
+
+  it('gives new quick cards and counts the ones rated today', async () => {
+    const plan = TestBed.inject(Plan);
+    const cards = TestBed.inject(CardProgress);
+    TestBed.inject(MockHistory).add({ t: Date.now(), total: 20, correct: 12 });
+    cards.rate('C5.4-01', 'good', Date.now() - 3 * 86_400_000);
+    plan.setExam(inDays(40));
+    await plan.load();
+    const of = (kind: string) => plan.tasks().find((x) => x.task.kind === kind)!;
+    expect(of('quick').task).toEqual({ kind: 'quick', ids: ['C5.4-01'], target: 1 });
+    expect([of('quick').done, of('deck').done]).toEqual([0, 0]);
+    expect(of('deck').target).toBeGreaterThan(7);
+
+    const deck = of('deck').task;
+    if (deck.kind === 'deck') cards.rate(deck.ids[0], 'again');
+    expect([of('quick').done, of('deck').done]).toEqual([0, 1]);
+    cards.rate('C5.4-01', 'good');
+    expect([of('quick').done, of('deck').done]).toEqual([1, 1]);
+  });
+
+  it('counts any of the due quick cards when there are more than fit in a day', async () => {
+    const plan = TestBed.inject(Plan);
+    const cards = TestBed.inject(CardProgress);
+    TestBed.inject(MockHistory).add({ t: Date.now(), total: 20, correct: 12 });
+    const ids = [1, 2, 3, 4].flatMap((d) => Array.from({ length: 9 }, (_, i) => `C${d}.1-0${i + 1}`));
+    ids.forEach((id) => cards.rate(id, 'good', Date.now() - 3 * 86_400_000));
+    plan.setExam(inDays(40));
+    await plan.load();
+    const quick = () => plan.tasks().find((x) => x.task.kind === 'quick')!;
+    expect([quick().done, quick().target]).toEqual([0, 24]);
+    ids.slice(-24).forEach((id) => cards.rate(id, 'good'));
+    expect([quick().done, quick().target]).toEqual([24, 24]);
+    cards.rate(ids[0], 'good');
+    expect(quick().done).toBe(24);
+  });
+
+  it('counts a section as started from five answers', () => {
+    const plan = TestBed.inject(Plan);
+    const progress = TestBed.inject(Progress);
+    const answer = (n: number) => progress.record([{ q: question(`D1-00${n}`, 'RBAC'), correct: true }]);
+    [1, 2, 3, 4].forEach(answer);
+    expect(plan.sectionsStarted()).toBe(0);
+    answer(5);
+    expect([plan.sectionsStarted(), plan.sectionsTotal]).toEqual([1, 29]);
+  });
+
+  it('moves the old default exam date once, and leaves dates the learner chose', () => {
+    const saved = (value: object) => {
+      localStorage.setItem('az104-plan-v1', JSON.stringify(value));
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+      return TestBed.inject(Plan);
+    };
+    const plan = saved({ exam: '2027-01-11', minutes: 90, skills: { x: { read: true } }, today: null });
+    expect([plan.exam(), plan.minutes()]).toEqual(['2027-03-03', 90]);
+    expect(plan.skills()).toEqual({ x: { read: true } });
+    expect(saved({ exam: '2027-02-01', minutes: 60, skills: {} }).exam()).toBe('2027-02-01');
+    plan.setExam('2027-01-11');
+    expect(saved(plan.snapshot()).exam()).toBe('2027-01-11');
   });
 
   it('is part of the backup, and old backups still work', () => {

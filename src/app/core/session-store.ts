@@ -45,6 +45,8 @@ function upgrade(s: Session): Session {
           flagged: s.questions.map(() => false),
           times: s.questions.map(() => 0),
         }),
+    // Older versions counted every ordering question as answered.
+    touched: s.touched?.length === n ? s.touched : s.questions.map(() => true),
     enteredAt: Date.now(),
   };
 }

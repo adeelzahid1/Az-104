@@ -71,6 +71,9 @@
           [keys]="true"
           (answerChange)="onAnswer($event)"
         />
+        @if (q.type === 'order' && !canCheck()) {
+          <p class="muted">{{ t().question.orderStart }}</p>
+        }
       </section>
     }
 
