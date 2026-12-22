@@ -220,6 +220,21 @@ labs.forEach((l, i) => {
   if (!l.cleanup.includes('az group delete -n $RG')) fail('cleanup must delete the resource group');
 });
 
+// Diagrams: shown in the notes, with texts in both languages and nothing outside the drawing.
+const diagrams = JSON.parse(readFileSync(join(DATA, 'diagrams.json'), 'utf8'));
+const diagramsUsed = new Set();
+for (const [id, d] of Object.entries(diagrams)) {
+  const fail = (msg) => errors.push(`diagram ${id}: ${msg}`);
+  const texts = [...d.boxes, ...(d.labels ?? [])].map((x) => x.t);
+  if (!texts.every((t) => typeof t === 'string' || pair(t))) fail('text must be a string or [English, Roman]');
+  if (d.boxes.some((b) => b.x < 0 || b.y < 0 || b.x + b.w > d.w || b.y + b.h > d.h)) fail('box outside the drawing');
+  if ((d.labels ?? []).some((l) => l.x < 0 || l.y < 0 || l.x > d.w || l.y > d.h)) fail('label outside the drawing');
+  for (const { p } of d.lines ?? []) {
+    if (p.length < 4 || p.length % 2) fail('a line needs x, y pairs');
+    if (p.some((v, i) => v < 0 || v > (i % 2 ? d.h : d.w))) fail('line outside the drawing');
+  }
+}
+
 // Notes: every section has bilingual notes with headings, an example, a trap and self-check questions.
 let noteWords = 0;
 for (const d of [1, 2, 3, 4, 5]) {
@@ -229,7 +244,11 @@ for (const d of [1, 2, 3, 4, 5]) {
   for (const [id, blocks] of Object.entries(notes)) {
     const fail = (msg) => errors.push(`notes ${id}: ${msg}`);
     const texts = blocks.flatMap((b) => (b.k === 'l' ? b.items : b.k === 'q' ? [b.t, b.a] : [b.t]));
-    if (!blocks.every((b) => ['h', 'p', 'e', 't', 'w', 'l', 'q'].includes(b.k))) fail('unknown block');
+    if (!blocks.every((b) => ['h', 'p', 'e', 't', 'w', 'l', 'i', 'q'].includes(b.k))) fail('unknown block');
+    for (const b of blocks.filter((x) => x.k === 'i')) {
+      if (!diagrams[b.id]) fail(`unknown diagram "${b.id}"`);
+      diagramsUsed.add(b.id);
+    }
     if (!texts.length || !texts.every(pair)) fail('text must be [English, Roman]');
     for (const [k, min] of [['h', 2], ['e', 1], ['t', 1], ['w', 1], ['q', 3]]) {
       if (blocks.filter((b) => b.k === k).length < min) fail(`needs at least ${min} of "${k}"`);
@@ -237,6 +256,8 @@ for (const d of [1, 2, 3, 4, 5]) {
     noteWords += texts.reduce((n, x) => n + x[0].split(/\s+/).length, 0);
   }
 }
+
+for (const id of Object.keys(diagrams)) if (!diagramsUsed.has(id)) errors.push(`diagram ${id}: not used in the notes`);
 
 // Reasons why options are wrong (Study): only on wrong options, short, in both languages.
 const MAX_REASON = 130;

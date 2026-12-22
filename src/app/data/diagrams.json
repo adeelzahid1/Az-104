@@ -1,0 +1,208 @@
+{
+  "scopes": {
+    "w": 640,
+    "h": 330,
+    "boxes": [
+      { "x": 200, "y": 8, "w": 240, "h": 46, "t": "Management group" },
+      { "x": 200, "y": 92, "w": 240, "h": 50, "t": ["Subscription\nReader assigned here", "Subscription\nReader yahan diya"], "c": "a" },
+      { "x": 40, "y": 182, "w": 240, "h": 50, "t": ["RG1\nContributor assigned here", "RG1\nContributor yahan diya"], "c": "ok" },
+      { "x": 360, "y": 182, "w": 240, "h": 50, "t": "RG2" },
+      { "x": 40, "y": 272, "w": 240, "h": 50, "t": "VM1\nReader + Contributor", "c": "ok" },
+      { "x": 360, "y": 272, "w": 240, "h": 50, "t": ["VM2\nReader only", "VM2\nsirf Reader"], "c": "a" }
+    ],
+    "lines": [
+      { "p": [320, 54, 320, 92] },
+      { "p": [260, 142, 260, 162, 160, 162, 160, 182], "c": "a" },
+      { "p": [380, 142, 380, 162, 480, 162, 480, 182], "c": "a" },
+      { "p": [160, 232, 160, 272], "c": "ok" },
+      { "p": [480, 232, 480, 272], "c": "a" }
+    ],
+    "labels": [
+      { "x": 452, "y": 112, "t": ["Works for everything\nbelow, never above", "Neeche sab par chalta\nhai, upar kabhi nahi"], "c": "a", "start": true, "plain": true }
+    ]
+  },
+  "redundancy": {
+    "w": 640,
+    "h": 400,
+    "boxes": [
+      { "x": 90, "y": 34, "w": 270, "h": 80, "t": "", "top": true },
+      { "x": 105, "y": 50, "w": 240, "h": 48, "t": ["1 datacenter\n3 copies", "1 datacenter\n3 copies"], "c": "a" },
+      { "x": 90, "y": 126, "w": 270, "h": 80, "t": "", "top": true },
+      { "x": 102, "y": 142, "w": 76, "h": 48, "t": "Zone 1", "c": "ok" },
+      { "x": 187, "y": 142, "w": 76, "h": 48, "t": "Zone 2", "c": "ok" },
+      { "x": 272, "y": 142, "w": 76, "h": 48, "t": "Zone 3", "c": "ok" },
+      { "x": 90, "y": 218, "w": 270, "h": 80, "t": "", "top": true },
+      { "x": 105, "y": 234, "w": 240, "h": 48, "t": "1 datacenter\n3 copies", "c": "a" },
+      { "x": 440, "y": 218, "w": 190, "h": 80, "t": "", "top": true },
+      { "x": 455, "y": 234, "w": 160, "h": 48, "t": "1 datacenter\n3 copies", "c": "a" },
+      { "x": 90, "y": 310, "w": 270, "h": 80, "t": "", "top": true },
+      { "x": 102, "y": 326, "w": 76, "h": 48, "t": "Zone 1", "c": "ok" },
+      { "x": 187, "y": 326, "w": 76, "h": 48, "t": "Zone 2", "c": "ok" },
+      { "x": 272, "y": 326, "w": 76, "h": 48, "t": "Zone 3", "c": "ok" },
+      { "x": 440, "y": 310, "w": 190, "h": 80, "t": "", "top": true },
+      { "x": 455, "y": 326, "w": 160, "h": 48, "t": "1 datacenter\n3 copies", "c": "a" }
+    ],
+    "lines": [
+      { "p": [360, 258, 440, 258], "dash": true },
+      { "p": [360, 350, 440, 350], "dash": true }
+    ],
+    "labels": [
+      { "x": 225, "y": 20, "t": "Primary region" },
+      { "x": 535, "y": 20, "t": ["Second region", "Doosra region"] },
+      { "x": 8, "y": 79, "t": "LRS", "start": true },
+      { "x": 8, "y": 171, "t": "ZRS", "start": true },
+      { "x": 8, "y": 263, "t": "GRS", "start": true },
+      { "x": 8, "y": 355, "t": "GZRS", "start": true },
+      { "x": 535, "y": 79, "t": ["no copy", "copy nahi"], "plain": true },
+      { "x": 535, "y": 171, "t": ["no copy", "copy nahi"], "plain": true },
+      { "x": 400, "y": 248, "t": "async", "plain": true },
+      { "x": 400, "y": 340, "t": "async", "plain": true }
+    ]
+  },
+  "availability": {
+    "w": 640,
+    "h": 262,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 304, "h": 150, "t": ["Availability set\n1 datacenter", "Availability set\n1 datacenter"], "top": true },
+      { "x": 20, "y": 62, "w": 84, "h": 80, "t": "VM1\nRack 1", "c": "a" },
+      { "x": 118, "y": 62, "w": 84, "h": 80, "t": "VM2\nRack 2", "c": "a" },
+      { "x": 216, "y": 62, "w": 84, "h": 80, "t": "VM3\nRack 3", "c": "a" },
+      { "x": 328, "y": 8, "w": 304, "h": 150, "t": ["Availability zones\n1 region, separate datacenters", "Availability zones\n1 region, alag datacenters"], "top": true },
+      { "x": 340, "y": 62, "w": 84, "h": 80, "t": "VM1\nZone 1", "c": "ok" },
+      { "x": 438, "y": 62, "w": 84, "h": 80, "t": "VM2\nZone 2", "c": "ok" },
+      { "x": 536, "y": 62, "w": 84, "h": 80, "t": "VM3\nZone 3", "c": "ok" }
+    ],
+    "labels": [
+      { "x": 160, "y": 182, "t": "SLA 99.95%" },
+      { "x": 480, "y": 182, "t": "SLA 99.99%" },
+      { "x": 160, "y": 206, "t": ["✓ a rack fails", "✓ rack kharab"], "c": "ok", "plain": true },
+      { "x": 160, "y": 228, "t": ["✗ the datacenter fails", "✗ datacenter band"], "c": "bad", "plain": true },
+      { "x": 160, "y": 250, "t": ["✗ the region fails", "✗ region band"], "c": "bad", "plain": true },
+      { "x": 480, "y": 206, "t": ["✓ a rack fails", "✓ rack kharab"], "c": "ok", "plain": true },
+      { "x": 480, "y": 228, "t": ["✓ a datacenter fails", "✓ datacenter band"], "c": "ok", "plain": true },
+      { "x": 480, "y": 250, "t": ["✗ the region fails", "✗ region band"], "c": "bad", "plain": true }
+    ]
+  },
+  "hub-spoke": {
+    "w": 640,
+    "h": 340,
+    "boxes": [
+      { "x": 8, "y": 110, "w": 150, "h": 90, "t": "Spoke A\n10.1.0.0/16\nroute → NVA", "c": "a" },
+      { "x": 482, "y": 110, "w": 150, "h": 90, "t": "Spoke B\n10.2.0.0/16\nroute → NVA", "c": "a" },
+      { "x": 230, "y": 84, "w": 180, "h": 164, "t": "Hub\n10.0.0.0/16", "top": true },
+      { "x": 248, "y": 132, "w": 144, "h": 44, "t": "Firewall / NVA", "c": "ok" },
+      { "x": 248, "y": 190, "w": 144, "h": 44, "t": "VPN gateway" },
+      { "x": 248, "y": 288, "w": 144, "h": 44, "t": ["Office", "Office"] }
+    ],
+    "lines": [
+      { "p": [83, 110, 83, 46, 557, 46, 557, 110], "c": "bad", "dash": true, "both": true },
+      { "p": [158, 154, 230, 154], "c": "ok", "both": true },
+      { "p": [410, 154, 482, 154], "c": "ok", "both": true },
+      { "p": [320, 234, 320, 288], "both": true }
+    ],
+    "labels": [
+      { "x": 320, "y": 32, "t": ["✗ A and B can't talk directly", "✗ A aur B seedha baat nahi kar sakte"], "c": "bad" },
+      { "x": 194, "y": 142, "t": "Peering", "c": "ok", "plain": true },
+      { "x": 446, "y": 142, "t": "Peering", "c": "ok", "plain": true },
+      { "x": 332, "y": 272, "t": "Site-to-site VPN", "start": true, "plain": true }
+    ]
+  },
+  "nsg": {
+    "w": 640,
+    "h": 290,
+    "boxes": [
+      { "x": 8, "y": 60, "w": 100, "h": 212, "t": "Internet" },
+      { "x": 196, "y": 8, "w": 436, "h": 274, "t": "Subnet", "top": true },
+      { "x": 212, "y": 60, "w": 130, "h": 212, "t": ["NSG: subnet\nallows 443", "NSG: subnet\n443 allow"], "c": "a", "top": true },
+      { "x": 402, "y": 60, "w": 130, "h": 212, "t": ["NSG: NIC\nallows 3389", "NSG: NIC\n3389 allow"], "c": "a", "top": true },
+      { "x": 566, "y": 60, "w": 54, "h": 212, "t": "VM" }
+    ],
+    "lines": [
+      { "p": [108, 130, 212, 130], "c": "ok" },
+      { "p": [342, 130, 402, 130], "c": "ok" },
+      { "p": [108, 184, 212, 184], "c": "bad" },
+      { "p": [566, 246, 532, 246], "dash": true },
+      { "p": [402, 246, 342, 246], "dash": true },
+      { "p": [212, 246, 108, 246], "dash": true }
+    ],
+    "labels": [
+      { "x": 158, "y": 120, "t": "HTTPS 443", "c": "ok", "plain": true },
+      { "x": 277, "y": 135, "t": "✓ 443", "c": "ok" },
+      { "x": 467, "y": 135, "t": "✗ 443", "c": "bad" },
+      { "x": 158, "y": 174, "t": "RDP 3389", "c": "bad", "plain": true },
+      { "x": 277, "y": 189, "t": "✗ 3389", "c": "bad" },
+      { "x": 158, "y": 236, "t": "Outbound", "plain": true },
+      { "x": 467, "y": 251, "t": ["1st", "pehle"] },
+      { "x": 277, "y": 251, "t": ["2nd", "phir"] }
+    ]
+  },
+  "endpoints": {
+    "w": 640,
+    "h": 400,
+    "boxes": [
+      { "x": 8, "y": 68, "w": 100, "h": 56, "t": "Office" },
+      { "x": 150, "y": 34, "w": 270, "h": 112, "t": "VNet", "top": true },
+      { "x": 166, "y": 66, "w": 238, "h": 60, "t": ["VM in a subnet\nservice endpoint is on", "VM, subnet mein\nservice endpoint on"], "c": "a" },
+      { "x": 500, "y": 62, "w": 132, "h": 68, "t": ["Storage\npublic IP", "Storage\npublic IP"], "c": "warn" },
+      { "x": 8, "y": 270, "w": 100, "h": 56, "t": "Office" },
+      { "x": 150, "y": 236, "w": 270, "h": 112, "t": "VNet", "top": true },
+      { "x": 166, "y": 268, "w": 60, "h": 60, "t": "VM", "c": "a" },
+      { "x": 268, "y": 268, "w": 136, "h": 60, "t": "Private endpoint\n10.0.1.5", "c": "ok" },
+      { "x": 500, "y": 264, "w": 132, "h": 68, "t": ["Storage\nthis account only", "Storage\nsirf yeh account"], "c": "ok" }
+    ],
+    "lines": [
+      { "p": [404, 96, 500, 96], "c": "ok" },
+      { "p": [58, 124, 58, 172, 566, 172, 566, 130], "c": "bad", "dash": true },
+      { "p": [226, 298, 268, 298], "c": "ok" },
+      { "p": [404, 298, 500, 298], "c": "ok" },
+      { "p": [58, 326, 58, 374, 336, 374, 336, 328], "c": "ok" }
+    ],
+    "labels": [
+      { "x": 8, "y": 20, "t": "Service endpoint", "start": true },
+      { "x": 460, "y": 86, "t": "backbone", "c": "ok", "plain": true },
+      { "x": 312, "y": 165, "t": ["✗ the office can't use the endpoint", "✗ office endpoint use nahi kar sakta"], "c": "bad", "plain": true },
+      { "x": 8, "y": 222, "t": "Private endpoint", "start": true },
+      { "x": 460, "y": 288, "t": "Private Link", "c": "ok", "plain": true },
+      { "x": 197, "y": 392, "t": ["✓ also from the office, over VPN", "✓ office se bhi, VPN ke zariye"], "c": "ok", "plain": true }
+    ]
+  },
+  "load-balancers": {
+    "w": 640,
+    "h": 262,
+    "boxes": [
+      { "x": 120, "y": 34, "w": 220, "h": 104, "t": ["Application Gateway\npaths, host names, WAF", "Application Gateway\npaths, host names, WAF"], "c": "a" },
+      { "x": 352, "y": 34, "w": 280, "h": 104, "t": "Front Door\nCDN + WAF", "c": "a" },
+      { "x": 120, "y": 150, "w": 220, "h": 104, "t": ["Azure Load Balancer\nany TCP / UDP", "Azure Load Balancer\nkoi bhi TCP / UDP"], "c": "ok" },
+      { "x": 352, "y": 150, "w": 280, "h": 48, "t": ["Traffic Manager\nDNS answer only", "Traffic Manager\nsirf DNS ka jawab"], "c": "ok" },
+      { "x": 352, "y": 206, "w": 280, "h": 48, "t": ["Global Load Balancer\none static IP", "Global Load Balancer\nek static IP"], "c": "ok" }
+    ],
+    "labels": [
+      { "x": 230, "y": 20, "t": ["One region", "Ek region"] },
+      { "x": 492, "y": 20, "t": ["Worldwide", "Poori duniya"] },
+      { "x": 8, "y": 82, "t": ["HTTP(S)\nlayer 7", "HTTP(S)\nlayer 7"], "start": true },
+      { "x": 8, "y": 198, "t": ["Not HTTP\nlayer 4 / DNS", "HTTP nahi\nlayer 4 / DNS"], "start": true }
+    ]
+  },
+  "backup-asr": {
+    "w": 640,
+    "h": 270,
+    "boxes": [
+      { "x": 8, "y": 8, "w": 250, "h": 254, "t": ["West Europe\nyour VM runs here", "West Europe\nVM yahan chalti hai"], "top": true },
+      { "x": 382, "y": 8, "w": 250, "h": 254, "t": ["North Europe\nif West Europe is down", "North Europe\nagar West Europe band ho"], "top": true },
+      { "x": 28, "y": 66, "w": 210, "h": 54, "t": "VM", "c": "a" },
+      { "x": 28, "y": 190, "w": 210, "h": 56, "t": ["Vault for Backup\nsame region as the VM", "Backup ka vault\nVM wala hi region"], "c": "ok" },
+      { "x": 402, "y": 66, "w": 210, "h": 54, "t": ["Copy of the disks\nVM starts at failover", "Disks ki copy\nfailover par VM chalti hai"], "c": "a" },
+      { "x": 402, "y": 190, "w": 210, "h": 56, "t": ["Vault for Site Recovery\nnot in the VM's region", "Site Recovery ka vault\nVM ke region mein nahi"], "c": "warn" }
+    ],
+    "lines": [
+      { "p": [133, 120, 133, 190], "c": "ok" },
+      { "p": [238, 93, 402, 93], "c": "a" },
+      { "p": [507, 190, 507, 120], "c": "warn", "dash": true }
+    ],
+    "labels": [
+      { "x": 143, "y": 152, "t": ["Backup\nby schedule", "Backup\nschedule par"], "c": "ok", "start": true },
+      { "x": 320, "y": 62, "t": ["Site Recovery\nall the time", "Site Recovery\nhar waqt"], "c": "a" },
+      { "x": 517, "y": 160, "t": ["controls", "control"], "c": "warn", "start": true, "plain": true }
+    ]
+  }
+}

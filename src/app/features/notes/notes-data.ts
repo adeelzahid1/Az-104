@@ -1,19 +1,23 @@
 /** [English, Roman Urdu]. */
 type Pair = [string, string];
 
-/** h heading, p paragraph, e example, t trap, w where in the portal, l list, q self-check. */
+/** h heading, p paragraph, e example, t trap, w where in the portal, l list, i image (id in diagrams.json), q self-check. */
 export type RawBlock =
   | { k: 'h' | 'p' | 'e' | 't' | 'w'; t: Pair }
   | { k: 'l'; items: Pair[] }
+  | { k: 'i'; id: string; t: Pair }
   | { k: 'q'; t: Pair; a: Pair };
 
 /** The blocks of every section of a domain, by section id. */
 export type NotesFile = Record<string, RawBlock[]>;
 
 export interface Block {
-  kind: 'p' | 'e' | 't' | 'w' | 'l';
+  kind: 'p' | 'e' | 't' | 'w' | 'l' | 'i';
+  /** Of an image: its caption. */
   text: string;
   items: string[];
+  /** The diagram of an image, otherwise empty. */
+  id: string;
 }
 
 /** A heading with everything under it. The first part of a section has no heading. */
@@ -53,9 +57,12 @@ export function toNote(raw: readonly RawBlock[], lang: 0 | 1): Note {
     if (b.k === 'h') parts.push({ title: say(b.t), blocks: [] });
     else if (b.k === 'q') checks.push({ question: say(b.t), answer: say(b.a) });
     else {
-      const block: Block =
-        b.k === 'l' ? { kind: 'l', text: '', items: b.items.map(say) } : { kind: b.k, text: say(b.t), items: [] };
-      parts[parts.length - 1].blocks.push(block);
+      parts[parts.length - 1].blocks.push({
+        kind: b.k,
+        text: b.k === 'l' ? '' : say(b.t),
+        items: b.k === 'l' ? b.items.map(say) : [],
+        id: b.k === 'i' ? b.id : '',
+      });
     }
   }
   return { parts, checks, minutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)) };

@@ -109,6 +109,9 @@
               @case ('p') {
                 <p><app-rich-text [text]="b.text" /></p>
               }
+              @case ('i') {
+                <app-diagram [id]="b.id" [caption]="b.text" />
+              }
               @default {
                 <div class="box {{ b.kind }}">
                   <strong class="label">{{ tn.boxes[b.kind] }}</strong>

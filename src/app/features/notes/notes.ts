@@ -20,6 +20,7 @@ import labsJson from '../../data/labs.json';
 import { DOMAINS } from '../../data/schema';
 import { Language } from '../../i18n/language';
 import { CheatCardView } from '../../shared/cheat-card';
+import { Diagram } from '../../shared/diagram';
 import { LoadError } from '../../shared/load-error';
 import { Loader } from '../../shared/loader';
 import { RichText } from '../../shared/rich-text';
@@ -50,7 +51,7 @@ function saveLast(id: string): void {
 @Component({
   selector: 'app-notes',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, RichText, CheatCardView, Loader, LoadError],
+  imports: [RouterLink, RichText, CheatCardView, Diagram, Loader, LoadError],
   templateUrl: './notes.html',
   styleUrl: './notes.css',
 })

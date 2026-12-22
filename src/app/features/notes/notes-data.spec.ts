@@ -20,6 +20,12 @@ describe('toNote', () => {
     expect(note.checks).toEqual([{ question: 'Kaun sa region?', answer: 'Wahi.' }]);
     expect(note.minutes).toBe(1);
   });
+
+  it('keeps the diagram of an image and finds its caption', () => {
+    const note = toNote([{ k: 'i', id: 'nsg', t: ['Both must **allow**.', 'Dono allow karein.'] }], 0);
+    expect(note.parts[0].blocks).toEqual([{ kind: 'i', text: 'Both must **allow**.', items: [], id: 'nsg' }]);
+    expect(searchNote(note, 'allow').length).toBe(1);
+  });
 });
 
 describe('searchNote', () => {
