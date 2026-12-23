@@ -462,7 +462,7 @@
  "D3-047": {
   "q": "www.contoso.com ko App Service app se map karne ke liye kaun se DNS records banayenge?",
   "opts": [
-   "App ke azurewebsites.net hostname ka CNAME, sath mein TXT asuid verification record",
+   "App ke azurewebsites.net hostname ka CNAME, sath mein TXT asuid.www verification record",
    "MX record",
    "Port 443 ka SRV record, aur app ke IP ki taraf MX record",
    "NS delegation"
@@ -1538,14 +1538,14 @@
   "exp": "Portal mein 'Reset password' (Help → Reset password) VM agent ke zariye VMAccess extension use karta hai taa ke log in kiye baghair local administrator account ka naya password set ho. VM dobara banana zaroori nahi, Bastion ko phir bhi valid password chahiye, aur support ki zaroorat nahi."
  },
  "D3-116": {
-  "q": "Aap ko portal se VM ke andar PowerShell script chalana hai, baghair RDP aur baghair us tak network access ke. Kya use karenge?",
+  "q": "Aap ko portal se VM ke andar PowerShell script chalana hai, baghair RDP aur baghair kisi khule inbound port ke. Kya use karenge?",
   "opts": [
    "Run Command",
    "Bastion",
    "Network Watcher",
    "Sirf Serial console"
   ],
-  "exp": "Run Command VM agent ke zariye VM ke andar PowerShell ya shell script chalata hai, seedha portal ya CLI se, VM tak RDP, SSH ya network access ke baghair. Bastion ko phir bhi RDP ya SSH chahiye, Network Watcher networking diagnose karta hai, aur serial console script runner ke bajaye text console hai."
+  "exp": "Run Command VM agent ke zariye VM ke andar PowerShell ya shell script chalata hai, seedha portal ya CLI se, RDP, SSH ya khule inbound port ke baghair. Output wapas dene ke liye VM ko sirf outbound port 443 chahiye. Bastion ko phir bhi RDP ya SSH chahiye, Network Watcher networking diagnose karta hai, aur serial console script runner ke bajaye text console hai."
  },
  "D3-117": {
   "q": "Ek VM boot nahi hoti aur blue screen dikhati hai. Kaun se features us ka console output aur screenshot dekhne mein madad karte hain?",

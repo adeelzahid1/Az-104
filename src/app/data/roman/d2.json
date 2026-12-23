@@ -1096,7 +1096,7 @@
    "24 ghante",
    "7 din"
   ],
-  "exp": "Stored access policy banane, badalne ya delete karne ke baad asar mein aane mein 30 seconds tak lag sakte hain. Is dauran policy se jure SAS tokens purani settings ke mutabiq chal sakte hain."
+  "exp": "Stored access policy banane ya badalne ke baad asar mein aane mein 30 seconds tak lag sakte hain. Is dauran policy se jure SAS wali requests 403 de sakti hain. Policy delete karne se us ke SAS tokens foran ruk jate hain."
  },
  "D2-072": {
   "q": "Baghair downtime ke storage account keys rotate karne ke steps tarteeb mein lagayen:",

@@ -375,7 +375,7 @@
   "ans": [
    1
   ],
-  "exp": "After you create, change or delete a stored access policy, it can take up to 30 seconds to take effect. During that time SAS tokens linked to the policy may still behave according to the old settings.",
+  "exp": "After you create or change a stored access policy, it can take up to 30 seconds to take effect. During that time requests with a SAS linked to the policy may fail with 403. Deleting the policy stops its SAS tokens immediately.",
   "link": "https://learn.microsoft.com/en-us/rest/api/storageservices/define-stored-access-policy"
  },
  {

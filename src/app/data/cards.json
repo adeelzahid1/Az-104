@@ -55,7 +55,7 @@
  {"id":"C1.5-05","f":["Two locks apply. Which one counts?","Do locks lagte hain. Kaunsa chalega?"],"b":["The **most restrictive**.","Jo **sab se sakht** ho."]},
  {"id":"C1.5-06","f":["How many tags can a resource have?","Ek resource par kitne tags ho sakte hain?"],"b":["Up to **50**.","**50** tak."]},
  {"id":"C1.5-07","f":["Resources must carry their group's tag. How?","Resources par apne group ka tag lazmi ho. Kaise?"],"b":["Policy: *Inherit a tag from the resource group*.","Policy: *Inherit a tag from the resource group*."]},
- {"id":"C1.5-08","f":["Can a **move** change the region?","Kya **move** se region badal sakta hai?"],"b":["No, never.","Nahi, kabhi nahi."]},
+ {"id":"C1.5-08","f":["**Move** to another resource group: does the region change?","Doosre resource group mein **move**: kya region badalta hai?"],"b":["No, only the resource ID. Another region: **Resource Mover**.","Nahi, sirf resource ID. Doosra region: **Resource Mover**."]},
  {"id":"C1.5-09","f":["What happens to both resource groups during a move?","Move ke dauran dono resource groups ka kya hota hai?"],"b":["They are locked for changes. The resources keep running.","Tabdeeli ke liye lock hote hain. Resources chalte rehte hain."]},
  {"id":"C1.5-10","f":["Add a tag and keep the others: which command?","Naya tag, purane bhi rahein: kaunsi command?"],"b":["`az tag update --operation Merge`","`az tag update --operation Merge`"]}
 ],
@@ -90,7 +90,7 @@
  {"id":"C2.2-03","f":["In a SAS: what are `sp` and `se`?","SAS mein `sp` aur `se` kya hain?"],"b":["`sp` = permissions, `se` = expiry.","`sp` = permissions, `se` = khatam hone ka waqt."]},
  {"id":"C2.2-04","f":["Which SAS works for **several** services?","**Kai** services ke liye kaunsa SAS?"],"b":["The **account SAS**.","**Account SAS**."]},
  {"id":"C2.2-05","f":["How many stored access policies per container?","Ek container par kitni stored access policies?"],"b":["Up to **five**.","**Paanch** tak."]},
- {"id":"C2.2-06","f":["You delete a stored access policy. When do its SAS die?","Stored access policy delete ki. Us ki SAS kab khatam hongi?"],"b":["Within about **30 seconds**.","Taqreeban **30 second** mein."]},
+ {"id":"C2.2-06","f":["You delete a stored access policy. When do its SAS die?","Stored access policy delete ki. Us ki SAS kab khatam hongi?"],"b":["**At once**. Only a new or changed policy can take 30 seconds.","**Foran**. Sirf nayi ya badli hui policy 30 second le sakti hai."]},
  {"id":"C2.2-07","f":["How do you forbid account keys completely?","Account keys bilkul band kaise karein?"],"b":["**Allow storage account key access** = Disabled.","**Allow storage account key access** = Disabled."]},
  {"id":"C2.2-08","f":["Does a **key expiration policy** rotate the keys?","Kya **key expiration policy** keys badalti hai?"],"b":["No, it only reminds you.","Nahi, sirf yaad dilati hai."]},
  {"id":"C2.2-09","f":["Customer-managed keys: where is the key?","Customer-managed keys: key kahan hoti hai?"],"b":["In your **Key Vault**, read by a managed identity.","Aap ke **Key Vault** mein, managed identity parhti hai."]},
@@ -128,7 +128,7 @@
  {"id":"C2.5-04","f":["Share-level role and NTFS differ. Which one counts?","Share-level role aur NTFS alag hain. Kaunsa chalega?"],"b":["The **stricter** one.","Jo **zyada sakht** ho."]},
  {"id":"C2.5-05","f":["**NFS** shares: for whom, in which account?","**NFS** shares: kis ke liye, kis account mein?"],"b":["For **Linux**, in **premium** accounts.","**Linux** ke liye, **premium** accounts mein."]},
  {"id":"C2.5-06","f":["What does **cloud tiering** do?","**Cloud tiering** kya karta hai?"],"b":["Hot files stay on the server, cold ones become pointers.","Hot files server par, cold files ki jagah pointer."]},
- {"id":"C2.5-07","f":["How many **server endpoints** in a sync group?","Sync group mein kitne **server endpoints**?"],"b":["As many as you like. Only the cloud endpoint is single.","Jitne chahein. Sirf cloud endpoint ek hota hai."]},
+ {"id":"C2.5-07","f":["How many **server endpoints** in a sync group?","Sync group mein kitne **server endpoints**?"],"b":["Up to **100**. Only the cloud endpoint is single.","**100** tak. Sirf cloud endpoint ek hota hai."]},
  {"id":"C2.5-08","f":["How many snapshots per share?","Ek share ke kitne snapshots?"],"b":["Up to **200**.","**200** tak."]},
  {"id":"C2.5-09","f":["What does **soft delete** for file shares bring back?","File shares ka **soft delete** kya wapas lata hai?"],"b":["A whole deleted share, not a single file.","Poora delete hua share, ek file nahi."]},
  {"id":"C2.5-10","f":["Which role may only read an SMB share?","SMB share sirf parhne ka role?"],"b":["**Storage File Data SMB Share Reader**.","**Storage File Data SMB Share Reader**."]}
@@ -150,7 +150,7 @@
  {"id":"C3.1-02","f":["*Idempotent*: what happens when you deploy the same file twice?","*Idempotent*: wahi file do dafa deploy karein to?"],"b":["The second time nothing changes.","Doosri dafa kuch nahi badalta."]},
  {"id":"C3.1-03","f":["Turn Bicep into JSON: which command?","Bicep se JSON: kaunsi command?"],"b":["`az bicep build`","`az bicep build`"]},
  {"id":"C3.1-04","f":["Which deployment mode is the **default**?","**Default** deployment mode kaunsa hai?"],"b":["**Incremental**.","**Incremental**."]},
- {"id":"C3.1-05","f":["What does **Complete** mode do with extra resources?","**Complete** mode extra resources ka kya karta hai?"],"b":["It **deletes** them.","Unhein **delete** kar deta hai."]},
+ {"id":"C3.1-05","f":["What does **Complete** mode do with extra resources?","**Complete** mode extra resources ka kya karta hai?"],"b":["It **deletes** them. Microsoft now recommends deployment stacks.","Unhein **delete** kar deta hai. Ab Microsoft deployment stacks ka kehta hai."]},
  {"id":"C3.1-06","f":["Bicep: what does `existing` mean?","Bicep: `existing` ka matlab?"],"b":["The resource is looked up, not created.","Resource sirf dhoonda jata hai, banaya nahi jata."]},
  {"id":"C3.1-07","f":["Deploy to a **resource group**: which command?","**Resource group** mein deploy: kaunsi command?"],"b":["`az deployment group create`","`az deployment group create`"]},
  {"id":"C3.1-08","f":["Which deployment scope can create resource groups?","Resource groups kis deployment scope se bante hain?"],"b":["**Subscription**: `az deployment sub create`.","**Subscription**: `az deployment sub create`."]},
@@ -177,7 +177,7 @@
  {"id":"C3.3-03","f":["SLA of an **availability set**?","**Availability set** ka SLA?"],"b":["**99.95%**","**99.95%**"]},
  {"id":"C3.3-04","f":["SLA of a **single VM** with Premium SSD?","Premium SSD wali **akeli VM** ka SLA?"],"b":["**99.9%**","**99.9%**"]},
  {"id":"C3.3-05","f":["What survives a **datacenter** failure?","**Datacenter** band ho to kya bachata hai?"],"b":["**Availability zones**. A set doesn't.","**Availability zones**. Set nahi."]},
- {"id":"C3.3-06","f":["When do you choose the set or zone of a VM?","VM ka set ya zone kab chunte hain?"],"b":["Only when it's **created**.","Sirf **banate waqt**."]},
+ {"id":"C3.3-06","f":["When do you choose the set or zone of a VM?","VM ka set ya zone kab chunte hain?"],"b":["When it's **created**. Later: recreate it for a set, make a zonal copy for a zone.","**Banate waqt**. Baad mein set ke liye VM dobara banayen, zone ke liye zonal copy."]},
  {"id":"C3.3-07","f":["Scale **up** or scale **out**: which one restarts the machine?","Scale **up** ya scale **out**: restart kis mein?"],"b":["Usually **up**. Out only adds machines.","Aam tor par **up** mein. Out sirf machines jorta hai."]},
  {"id":"C3.3-08","f":["Three scale-out rules. How many must be true?","Scale-out ke teen rules. Kitne sahi hon?"],"b":["**One** is enough.","**Ek** kaafi hai."]},
  {"id":"C3.3-09","f":["What is **flapping**?","**Flapping** kya hai?"],"b":["Scaling out and in again and again. Leave a gap.","Baar baar out aur in. Beech mein faasla rakhein."]},
@@ -203,7 +203,7 @@
  {"id":"C3.5-03","f":["Scale **up** or **out**: which one changes the tier?","Scale **up** ya **out**: tier kis se badalta hai?"],"b":["**Up**. Out changes the number of instances.","**Up**. Out se instances ki tadaad."]},
  {"id":"C3.5-04","f":["How do you go back after a bad swap?","Kharab swap ke baad wapas kaise jayen?"],"b":["**Swap again**.","**Dobara swap** karein."]},
  {"id":"C3.5-05","f":["Which DNS record for `www`?","`www` ke liye kaunsa DNS record?"],"b":["A **CNAME** to `app.azurewebsites.net`.","`app.azurewebsites.net` ka **CNAME**."]},
- {"id":"C3.5-06","f":["Which TXT record proves that the domain is yours?","Domain aap ka hai: kaunsa TXT record?"],"b":["`asuid`","`asuid`"]},
+ {"id":"C3.5-06","f":["Which TXT record proves that the domain is yours?","Domain aap ka hai: kaunsa TXT record?"],"b":["`asuid` for the bare domain, `asuid.www` for `www`.","Nange domain ke liye `asuid`, `www` ke liye `asuid.www`."]},
  {"id":"C3.5-07","f":["The app must reach a database in a VNet. Which feature?","App ko VNet ke database tak jana hai. Kaunsa feature?"],"b":["**VNet integration** (outbound).","**VNet integration** (outbound)."]},
  {"id":"C3.5-08","f":["One on-premises host, no VPN. Which feature?","Ek on-premises host, VPN nahi. Kaunsa feature?"],"b":["**Hybrid Connections**.","**Hybrid Connections**."]},
  {"id":"C3.5-09","f":["What does **Always On** do?","**Always On** kya karta hai?"],"b":["Keeps the app loaded. Continuous WebJobs need it.","App ko loaded rakhta hai. Continuous WebJobs ko chahiye."]},
@@ -276,7 +276,7 @@
  {"id":"C4.6-03","f":["Does traffic pass through **Traffic Manager**?","Kya traffic **Traffic Manager** se guzarta hai?"],"b":["No. It only answers DNS.","Nahi. Woh sirf DNS ka jawab deta hai."]},
  {"id":"C4.6-04","f":["Load Balancer HTTP probe: which code is healthy?","Load Balancer HTTP probe: kaunsa code healthy hai?"],"b":["Only **200**.","Sirf **200**."]},
  {"id":"C4.6-05","f":["Application Gateway probe: which codes are healthy?","Application Gateway probe: kaunse codes healthy hain?"],"b":["**200 to 399**.","**200 se 399**."]},
- {"id":"C4.6-06","f":["From which address do the probes come?","Probes kis address se aati hain?"],"b":["`168.63.129.16`, tag `AzureLoadBalancer`.","`168.63.129.16`, tag `AzureLoadBalancer`."]},
+ {"id":"C4.6-06","f":["Load Balancer: from which address do its probes come?","Load Balancer: us ki probes kis address se aati hain?"],"b":["`168.63.129.16`, tag `AzureLoadBalancer`.","`168.63.129.16`, tag `AzureLoadBalancer`."]},
  {"id":"C4.6-07","f":["Application Gateway shows **502**. The usual reason?","Application Gateway **502** deta hai. Aam wajah?"],"b":["No healthy backend.","Koi healthy backend nahi."]},
  {"id":"C4.6-08","f":["Which ports does Application Gateway v2 need from GatewayManager?","Application Gateway v2 ko GatewayManager se kaunse ports chahiye?"],"b":["**65200–65535**","**65200–65535**"]},
  {"id":"C4.6-09","f":["What are **HA ports** for?","**HA ports** kis liye hain?"],"b":["One rule for all ports, for firewalls (NVAs).","Tamam ports ka ek rule, firewalls (NVAs) ke liye."]},
@@ -291,7 +291,7 @@
  {"id":"C4.7-06","f":["IP flow verify says **Allow**, still nothing works. Why?","IP flow verify **Allow** kehta hai, phir bhi nahi chalta. Kyun?"],"b":["It checks only the NSG, not routes or the guest firewall.","Sirf NSG dekhta hai, route ya guest firewall nahi."]},
  {"id":"C4.7-07","f":["The ping fails. What does it prove?","Ping fail. Is se kya sabit hota hai?"],"b":["Nothing: ICMP is often blocked. Test the real port.","Kuch nahi: ICMP aksar band hota hai. Asal port test karein."]},
  {"id":"C4.7-08","f":["Test port 443 from Windows?","Windows se port 443 test karna?"],"b":["`Test-NetConnection server -Port 443`","`Test-NetConnection server -Port 443`"]},
- {"id":"C4.7-09","f":["Which two tools work **without** the network?","Kaunse do tools network ke **baghair** chalte hain?"],"b":["**Serial console** and **Run command**.","**Serial console** aur **Run command**."]},
+ {"id":"C4.7-09","f":["RDP and SSH are blocked. Which two tools still work?","RDP aur SSH band hain. Kaunse do tools phir bhi chalte hain?"],"b":["**Serial console** and **Run command** (needs outbound 443).","**Serial console** aur **Run command** (outbound 443 chahiye)."]},
  {"id":"C4.7-10","f":["Requests arrive, replies get lost. What is it called?","Requests pahunchti hain, jawab gum. Is ka naam?"],"b":["**Asymmetric routing**.","**Asymmetric routing**."]}
 ],
 "5.1":[
@@ -338,7 +338,7 @@
  {"id":"C5.4-04","f":["When must you choose the vault's redundancy?","Vault ki redundancy kab chunni hai?"],"b":["**Before** the first backup.","Pehle backup se **pehle**."]},
  {"id":"C5.4-05","f":["**Cross Region Restore** needs which redundancy?","**Cross Region Restore** ko kaunsi redundancy chahiye?"],"b":["**GRS**","**GRS**"]},
  {"id":"C5.4-06","f":["One lost file on a VM: which restore option?","VM ki ek file gum: kaunsa restore option?"],"b":["**File recovery**. It stays mounted for 12 hours.","**File recovery**. 12 ghante mounted rehta hai."]},
- {"id":"C5.4-07","f":["You lost the **MARS passphrase**. What now?","**MARS passphrase** gum. Ab kya?"],"b":["The backups are useless. Microsoft can't recover it.","Backups bekaar. Microsoft bhi wapas nahi la sakta."]},
+ {"id":"C5.4-07","f":["The **MARS passphrase** and the server are both gone. What now?","**MARS passphrase** aur server dono gaye. Ab kya?"],"b":["The backups are lost. Only the original server could make a new passphrase.","Backups gaye. Nayi passphrase sirf asal server bana sakta tha."]},
  {"id":"C5.4-08","f":["How long does **soft delete** keep backups at least?","**Soft delete** backups kam se kam kitne din rakhta hai?"],"b":["**14 days** (up to 180).","**14 din** (180 tak)."]},
  {"id":"C5.4-09","f":["Which role runs backups but can't change policies?","Kaunsa role backup chala sakta hai, policy nahi badal sakta?"],"b":["**Backup Operator**.","**Backup Operator**."]},
  {"id":"C5.4-10","f":["A second person must approve dangerous operations. What is it?","Khatarnaak kaam par doosre shakhs ki manzoori. Yeh kya hai?"],"b":["**Multi-user authorization** with a Resource Guard.","**Multi-user authorization**, Resource Guard ke sath."]},
@@ -355,6 +355,6 @@
  {"id":"C5.5-08","f":["The order after a disaster?","Tabahi ke baad tarteeb?"],"b":["Failover → Commit → Re-protect → Failback → Re-protect.","Failover → Commit → Re-protect → Failback → Re-protect."]},
  {"id":"C5.5-09","f":["Databases first, web last. What does that?","Pehle databases, aakhir mein web. Yeh kaun karta hai?"],"b":["A **recovery plan**.","**Recovery plan**."]},
  {"id":"C5.5-10","f":["Lowest **RPO**: which recovery point?","Sab se kam **RPO**: kaunsa recovery point?"],"b":["**Latest**. *Latest processed* has the lowest RTO.","**Latest**. *Latest processed* ka RTO sab se kam."]},
- {"id":"C5.5-11","f":["Does Site Recovery help against ransomware?","Kya Site Recovery ransomware se bachata hai?"],"b":["No. The encrypted files are replicated too.","Nahi. Encrypted files bhi copy ho jati hain."]}
+ {"id":"C5.5-11","f":["Does Site Recovery help against ransomware?","Kya Site Recovery ransomware se bachata hai?"],"b":["Hardly: encrypted files are copied too, old points last 15 days at most. Use **Backup**.","Bohat kam: encrypted files bhi copy hoti hain, purane points 15 din tak. **Backup** use karein."]}
 ]
 }

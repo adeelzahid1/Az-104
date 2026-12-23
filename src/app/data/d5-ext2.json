@@ -731,7 +731,7 @@
   "sub": "MARS",
   "type": "mcq",
   "diff": 3,
-  "q": "During MARS setup, you set an encryption passphrase. What happens if it's lost?",
+  "q": "During MARS setup, you set an encryption passphrase. The server is destroyed and the passphrase is lost too. What happens?",
   "opts": [
    "Microsoft can't recover it, so you can't restore the data",
    "Microsoft resets it after it verifies the subscription owner",
@@ -741,7 +741,7 @@
   "ans": [
    0
   ],
-  "exp": "The MARS passphrase encrypts your backups before they leave the server, and Microsoft never sees it. If you lose it, nobody can decrypt the backups, so you can't restore. Store it safely, for example in Azure Key Vault.",
+  "exp": "The MARS passphrase encrypts your backups before they leave the server, and Microsoft never sees it. If the original server still exists and is registered with the vault, you can generate a new passphrase there. If the server is gone as well, nobody can decrypt the backups, so you can't restore. Store the passphrase safely, for example in Azure Key Vault.",
   "link": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-about-mars"
  },
  {

@@ -510,7 +510,7 @@
       { "p": [510, 88, 510, 106, 552, 106, 552, 124] }
     ],
     "labels": [
-      { "x": 160, "y": 194, "t": ["Stop SAS 1: make a new key\nSAS 2 stops too", "SAS 1 rokna: nayi key banayen\nSAS 2 bhi ruk jati hai"], "c": "bad" },
+      { "x": 160, "y": 194, "t": ["Stop SAS 1: make a new key\nevery SAS of this key stops", "SAS 1 rokna: nayi key banayen\nis key ki har SAS rukti hai"], "c": "bad" },
       { "x": 480, "y": 194, "t": ["Change or delete the policy\nonly SAS 3 and 4 stop", "Policy badlein ya delete karein\nsirf SAS 3 aur 4 rukti hain"], "c": "ok" }
     ]
   },
@@ -987,7 +987,7 @@
       { "x": 24, "y": 60, "w": 164, "h": 50, "t": "VPN device\npublic IP" },
       { "x": 24, "y": 150, "w": 164, "h": 50, "t": "Servers" },
       { "x": 436, "y": 8, "w": 196, "h": 210, "t": "VNet\n10.1.0.0/16", "top": true },
-      { "x": 452, "y": 60, "w": 164, "h": 50, "t": "VPN gateway\nin GatewaySubnet", "c": "a" },
+      { "x": 452, "y": 60, "w": 164, "h": 50, "t": ["VPN gateway\nin GatewaySubnet", "VPN gateway\nGatewaySubnet mein"], "c": "a" },
       { "x": 452, "y": 150, "w": 164, "h": 50, "t": "VMs" },
       { "x": 220, "y": 134, "w": 200, "h": 72, "t": ["Local network gateway\nin Azure: public IP and\nranges of the office", "Local network gateway\nAzure mein: office ka\npublic IP aur ranges"], "c": "warn" }
     ],

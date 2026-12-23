@@ -277,7 +277,7 @@
   "sub": "VM operations",
   "type": "mcq",
   "diff": 2,
-  "q": "You need to run a PowerShell script inside a VM from the portal, with no RDP and no network access to it. Use:",
+  "q": "You need to run a PowerShell script inside a VM from the portal, with no RDP and no inbound port open. Use:",
   "opts": [
    "Run Command",
    "Bastion",
@@ -287,7 +287,7 @@
   "ans": [
    0
   ],
-  "exp": "Run Command runs a PowerShell or shell script inside the VM through the VM agent, directly from the portal or CLI, with no RDP, SSH or network access to the VM needed. Bastion still needs RDP or SSH, Network Watcher diagnoses networking, and the serial console is a text console rather than a script runner.",
+  "exp": "Run Command runs a PowerShell or shell script inside the VM through the VM agent, directly from the portal or CLI, with no RDP, SSH or open inbound port. The VM only needs outbound port 443 to return the output. Bastion still needs RDP or SSH, Network Watcher diagnoses networking, and the serial console is a text console rather than a script runner.",
   "link": "https://learn.microsoft.com/en-us/azure/virtual-machines/run-command-overview"
  },
  {

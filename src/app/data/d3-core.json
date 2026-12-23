@@ -846,7 +846,7 @@
   "diff": 2,
   "q": "To map www.contoso.com to an App Service app, which DNS records do you create?",
   "opts": [
-   "A CNAME to the app's azurewebsites.net hostname, plus a TXT asuid verification record",
+   "A CNAME to the app's azurewebsites.net hostname, plus a TXT asuid.www verification record",
    "An MX record",
    "An SRV record for port 443, plus an MX record that points to the app's IP",
    "An NS delegation"

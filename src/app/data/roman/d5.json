@@ -1789,14 +1789,14 @@
   "exp": "Vault se vault credentials file download karein (yeh mehdood waqt, aam tor par 10 din, ke liye valid hoti hai) aur MARS setup ke dauran server ko us vault mein register karne ke liye use karein. Aap encryption passphrase bhi set karte hain. SSH keys, SAS tokens aur Entra licences use nahi hote."
  },
  "D5-141": {
-  "q": "MARS setup ke dauran aap encryption passphrase set karte hain. Agar woh kho jaye to kya hota hai?",
+  "q": "MARS setup ke dauran aap encryption passphrase set karte hain. Server tabah ho gaya aur passphrase bhi kho gayi. Kya hoga?",
   "opts": [
    "Microsoft usay wapas nahi la sakta, is liye aap data restore nahi kar sakte",
    "Microsoft subscription owner ki tasdeeq ke baad reset kar deta hai",
    "Aap us ke baghair restore karte hain",
    "Vault usay dobara banata hai"
   ],
-  "exp": "MARS passphrase aap ke backups ko server se nikalne se pehle encrypt karta hai, aur Microsoft usay kabhi nahi dekhta. Agar yeh kho jaye to koi backups decrypt nahi kar sakta, is liye aap restore nahi kar sakte. Isay mehfooz jagah rakhein, maslan Azure Key Vault mein."
+  "exp": "MARS passphrase aap ke backups ko server se nikalne se pehle encrypt karta hai, aur Microsoft usay kabhi nahi dekhta. Agar asal server maujood hai aur vault mein registered hai to wahan nayi passphrase bana sakte hain. Server bhi na rahe to koi backups decrypt nahi kar sakta, is liye aap restore nahi kar sakte. Passphrase mehfooz jagah rakhein, maslan Azure Key Vault mein."
  },
  "D5-142": {
   "q": "On-premises Hyper-V VMs aur SQL Server ko Azure mein app-aware backups chahiye. Kaun sa hal?",

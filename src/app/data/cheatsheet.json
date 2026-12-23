@@ -614,7 +614,7 @@
   [["Same VM, older disks","Wahi VM, purani disks"],"Replace existing"],
   [["Different size or NICs","Alag size ya NICs"],["Restore disks + template","Restore disks + template"]],
   [["Paired region","Paired region"],"Cross-region restore"]],"list":[
-  ["**MARS** = Windows files, folders, system state. Lose the passphrase = lose the data.","**MARS** = Windows files, folders, system state. Passphrase gum = data gum."],
+  ["**MARS** = Windows files, folders, system state. Lose the server **and** the passphrase = lose the data.","**MARS** = Windows files, folders, system state. Server **aur** passphrase dono gum = data gum."],
   ["**MABS / DPM** = app-aware backup of Hyper-V, SQL and more, on-premises.","**MABS / DPM** = on-premises Hyper-V, SQL waghera ka app-aware backup."],
   ["App-consistent on Windows = **VSS**. VM off or VSS failed = crash-consistent.","Windows par app-consistent = **VSS**. VM band ya VSS fail = crash-consistent."],
   ["Trusted launch or several backups a day = **Enhanced policy**.","Trusted launch ya din mein kai backups = **Enhanced policy**."],
